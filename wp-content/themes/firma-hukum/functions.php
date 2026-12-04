@@ -1369,7 +1369,7 @@ function fh_menu_fallback(){
         array('id' => 'Beranda', 'en' => 'Home', 'url' => $home),
         array('id' => 'Layanan', 'en' => 'Services', 'url' => $home . '#layanan'),
         array('id' => 'Tentang Kami', 'en' => 'About Us', 'slug' => 'tentang-kami', 'optional' => true),
-        array('id' => 'Tim', 'en' => 'Team', 'archive' => 'advokat'),
+        array('id' => 'Tim', 'en' => 'Team', 'url' => $home . '#tim'),
         array('id' => 'Wawasan Hukum', 'en' => 'Legal Insights', 'slug' => 'wawasan-hukum'),
         array('id' => 'Kontak', 'en' => 'Contact', 'slug' => 'kontak', 'optional' => true),
     );

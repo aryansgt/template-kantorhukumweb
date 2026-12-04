@@ -51,7 +51,7 @@ foreach (range(1, 4) as $stat_number) {
 }
 ?><div class="stats"><?php foreach ($about_stats as $stat) : ?><?php if (trim($stat['value']) !== '' && trim($stat['label']) !== '') : ?><div class="stat"><strong><?php echo esc_html(fh_t($stat['value'], $stat['english_value'])); ?></strong><span><?php echo esc_html(fh_t($stat['label'], $stat['english_label'])); ?></span></div><?php endif; ?><?php endforeach; ?></div><p><a class="text-link" href="<?php echo esc_url(fh_page_url('tentang-kami')); ?>"><?php echo esc_html(fh_t(fh_get('fh_home_about_link','Kenali kami'),'Learn more')); ?> →</a></p></div></div></section>
 <?php endif; ?>
-<section class="section"><div class="wrap">
+<section id="tim" class="section"><div class="wrap">
   <div class="section-head">
     <span class="eyebrow"><?php echo esc_html(fh_t('Tim Kami','Our Team')); ?></span>
     <h2><?php echo esc_html(fh_t('Advokat yang siap mendampingi','Attorneys ready to support you')); ?></h2>
