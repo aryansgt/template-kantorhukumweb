@@ -1,15 +1,14 @@
 # Template Website Kantor Hukum
 
-Repositori ini berisi WordPress, tema, dan plugin untuk memulai situs kantor hukum baru. Konten situs, media unggahan, komentar, pengaturan khusus perusahaan, serta dump database tidak disertakan.
+Repositori ini berisi WordPress, tema, plugin, serta seed database sanitasi untuk memulai situs kantor hukum baru. Seed mempertahankan struktur bilingual, menu, konfigurasi plugin, dan pengaturan kontak/WhatsApp/peta dari situs demo. Seed tidak menyertakan akun, media, artikel, layanan, profil tim, testimoni, submission, komentar, atau kunci API.
 
 ## Memulai situs baru
 
-1. Siapkan WordPress dan database kosong.
-2. Salin `wp-config-sample.php` menjadi `wp-config.php`, lalu isi kredensial database baru.
-3. Jalankan instalasi WordPress untuk membuat akun admin baru.
-4. Aktifkan tema **Layanan Hukum** dan plugin Polylang dari wp-admin.
-5. Dari folder WordPress, jalankan `wp eval-file tools/template-setup.php` menggunakan WP-CLI. Perintah ini menyiapkan bahasa Indonesia dan Inggris, halaman kerangka, menu utama/footer, dan halaman arsip Wawasan Hukum. Perintah ini juga menghapus hanya pos contoh bawaan WordPress **Hello world!** dan halaman **Sample Page**.
-6. Aktifkan plugin lain yang diperlukan, lalu atur Judul Situs, logo, kontak, layanan, tim, testimoni, dan konten perusahaan.
-7. Masukkan ulang kunci API atau kredensial plugin melalui halaman pengaturannya.
+1. Siapkan instalasi WordPress baru dengan prefix tabel `wp_` (prefix bawaan WordPress).
+2. Salin `wp-config-sample.php` menjadi `wp-config.php`, isi kredensial database, lalu selesaikan instalasi WordPress untuk membuat akun admin.
+3. Impor `tools/template-seed.sql` ke database instalasi baru. Seed mengganti konten, taksonomi, dan opsi WordPress/plugin, tetapi mempertahankan akun, URL situs, Judul Situs, dan email admin instalasi tersebut. **Jangan impor seed ke situs yang sudah digunakan.**
+4. Jalankan `wp eval-file tools/template-setup.php` dari folder WordPress menggunakan WP-CLI. Pastikan Polylang aktif; setup akan menautkan halaman dan membuat menu utama/footer dalam bahasa Indonesia dan Inggris.
+5. Periksa dan sesuaikan Judul Situs, logo, nomor WhatsApp, kontak, alamat/peta, serta pengaturan Google Reviews sebelum situs digunakan. Kunci API Google Reviews tidak disertakan dan harus dimasukkan melalui pengaturan plugin.
+6. Tambahkan layanan, tim, testimoni, dokumentasi, artikel, dan konten perusahaan melalui wp-admin.
 
-Setup dapat dijalankan kembali; halaman dan menu yang sudah ada tidak ditimpa. Folder `wp-content/uploads` dan file konfigurasi lokal diabaikan Git. Jangan menambahkan data klien, kredensial, backup, atau kunci API ke repositori.
+Setup dapat dijalankan kembali; halaman dan menu yang sudah ada tidak ditimpa. Folder `wp-content/uploads` dan file konfigurasi lokal diabaikan Git. Jangan menambahkan data klien, akun, kredensial, backup, atau kunci API ke repositori.
