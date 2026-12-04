@@ -1,0 +1,17 @@
+/wp-config.php
+/.idea/
+/.htaccess
+/.htaccess.bk
+/wp-content/updraft/
+/wp-content/litespeed/
+/wp-content/upgrade/
+/wp-content/uploads/
+/wp-content/cache/
+/wp-content/debug.log
+/database*.sql*
+/demo-database*.sql*
+/error_log
+/php_errorlog
+*.log
+.env
+.env.*
