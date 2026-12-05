@@ -1,0 +1,37 @@
+# WordPress core
+wp-admin/
+wp-includes/
+wp-content/uploads/
+wp-content/cache/
+wp-content/upgrade/
+
+# Plugins that shouldn't be backed up
+wp-content/plugins/akismet/
+wp-content/plugins/hello.php
+wp-content/plugins/jetpack/
+
+# Themes that shouldn't be backed up
+wp-content/themes/twentytwenty*
+
+# Configuration
+wp-config.php
+
+# Development files
+local-xdebuginfo.php
+debug.log
+wp-config-sample.php
+readme.html
+license.txt
+
+# Backup & security
+.htaccess
+.htaccess.bk
+wp-content/db.php
+database/*.sql.bak
+
+# Git
+.git/
+.gitignore
+
+# Allow database backups for production
+!database/*.sql
