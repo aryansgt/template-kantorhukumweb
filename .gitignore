@@ -77,6 +77,10 @@ conf/nginx/site.conf
 *.mysql
 *.dump
 
+# Allow database dumps in database/ folder
+!database/
+!database/*.sql
+
 # Backup files
 *.bak
 *.backup
