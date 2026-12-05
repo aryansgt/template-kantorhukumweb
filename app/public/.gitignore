@@ -1,9 +1,13 @@
 # WordPress core
 wp-admin/
 wp-includes/
-wp-content/uploads/
+# wp-content/uploads/  # Enabled for full backup - uncomment if needed for production
 wp-content/cache/
 wp-content/upgrade/
+
+# Allow uploads for backup
+!wp-content/uploads/
+!wp-content/uploads/**/
 
 # Plugins that shouldn't be backed up
 wp-content/plugins/akismet/
