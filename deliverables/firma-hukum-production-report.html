@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firma Hukum - Production Readiness Report</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #1a1a2e; background: #fff; }
+        .page { padding: 40px 60px; border-bottom: 1px solid #e2e8f0; min-height: 100vh; }
+        .cover { background: linear-gradient(135deg, #1e3a5f 0%, #2d5a8a 100%); color: white; text-align: center; padding: 100px 60px; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+        .cover h1 { font-size: 3rem; margin-bottom: 1rem; font-weight: 700; }
+        .cover h2 { font-size: 1.5rem; font-weight: 300; margin-bottom: 2rem; opacity: 0.9; }
+        .cover .meta { font-size: 1rem; opacity: 0.7; }
+        h1 { font-size: 2rem; color: #1e3a5f; margin-bottom: 1.5rem; padding-bottom: 0.5rem; border-bottom: 3px solid #2d5a8a; }
+        h2 { font-size: 1.5rem; color: #2d5a8a; margin: 2rem 0 1rem; }
+        h3 { font-size: 1.2rem; color: #3a6ba5; margin: 1.5rem 0 0.5rem; }
+        p { margin-bottom: 1rem; }
+        ul, ol { margin: 1rem 0 1rem 2rem; }
+        li { margin-bottom: 0.5rem; }
+        table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.95rem; }
+        th, td { padding: 12px 15px; text-align: left; border: 1px solid #e2e8f0; }
+        th { background: #f0f4f8; color: #1e3a5f; font-weight: 600; }
+        tr:nth-child(even) { background: #fafbfc; }
+        .status-ok { color: #10b981; font-weight: 600; }
+        .status-warn { color: #f59e0b; font-weight: 600; }
+        .status-critical { color: #ef4444; font-weight: 600; }
+        .checklist { list-style: none; padding: 0; }
+        .checklist li { padding: 0.75rem 0 0.75rem 2.5rem; position: relative; border-bottom: 1px solid #e2e8f0; }
+        .checklist li::before { content: '✓'; position: absolute; left: 0; color: #10b981; font-weight: bold; font-size: 1.2rem; }
+        .checklist li.pending::before { content: '○'; color: #f59e0b; }
+        .checklist li.critical::before { content: '✕', color: #ef4444; }
+        .code-block { background: #1e3a5f; color: #e2e8f0; padding: 1rem; border-radius: 8px; font-family: 'Consolas', 'Monaco', monospace; font-size: 0.85rem; overflow-x: auto; margin: 1rem 0; white-space: pre-wrap; }
+        .info-box { background: #f0f4f8; border-left: 4px solid #2d5a8a; padding: 1rem 1.5rem; margin: 1.5rem 0; border-radius: 0 8px 8px 0; }
+        .warning-box { background: #fffbeb; border-left: 4px solid #f59e0b; padding: 1rem 1.5rem; margin: 1.5rem 0; border-radius: 0 8px 8px 0; }
+        .critical-box { background: #fef2f2; border-left: 4px solid #ef4444; padding: 1rem 1.5rem; margin: 1.5rem 0; border-radius: 0 8px 8px 0; }
+        .section { margin-bottom: 3rem; }
+        .toc { list-style: none; padding: 0; }
+        .toc li { padding: 0.5rem 0; border-bottom: 1px dotted #e2e8f0; }
+        .toc a { text-decoration: none; color: #2d5a8a; font-weight: 500; }
+        .toc a:hover { color: #1e3a5f; }
+        .footer { text-align: center; color: #64748b; font-size: 0.85rem; margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #e2e8f0; }
+        @media print {
+            .page { page-break-after: always; min-height: auto; }
+            .cover { page-break-after: always; }
+            h1, h2, h3 { page-break-after: avoid; }
+            table { page-break-inside: auto; }
+            tr { page-break-inside: avoid; page-break-after: auto; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cover Page -->
+    <div class="page cover">
+        <h1>Firma Hukum</h1>
+        <h2>Website Production Readiness Report</h2>
+        <div class="meta">
+            <p><strong>Project:</strong> Firma Hukum — Law Firm Website</p>
+            <p><strong>Version:</strong> 1.0.0 | <strong>Date:</strong> December 2026</p>
+            <p><strong>Prepared by:</strong> OpenBot Development Team</p>
+            <p><strong>Local URL:</strong> http://firma-hukum.local</p>
+            <p><strong>Repository:</strong> https://github.com/aryansgt/template-kantorhukumweb.git</p>
+        </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="page">
+        <h1>Table of Contents</h1>
+        <ul class="toc">
+            <li><a href="#executive-summary">1. Executive Summary</a></li>
+            <li><a href="#website-overview">2. Website Overview</a></li>
+            <li><a href="#content-inventory">3. Content Inventory</a></li>
+            <li><a href="#technical-stack">4. Technical Stack & Configuration</a></li>
+            <li><a href="#security-audit">5. Security Audit Summary</a></li>
+            <li><a href="#production-checklist">6. Production Deployment Checklist</a></li>
+            <li><a href="#installation-guide">7. Production Installation Guide</a></li>
+            <li><a href="#post-deployment">8. Post-Deployment Verification</a></li>
+            <li><a href="#maintenance">9. Maintenance & Monitoring</a></li>
+            <li><a href="#appendices">10. Appendices</a></li>
+        </ul>
+    </div>
+
+    <!-- 1. Executive Summary -->
+    <div class="page" id="executive-summary">
+        <h1>1. Executive Summary</h1>
+        <p>The Firma Hukum website is a bilingual (Indonesian/English) WordPress law firm website built on a custom theme <code>firma-hukum v1.0.25</code>. The site has been developed, secured, and tested in a LocalWP environment and is now ready for production deployment pending completion of the critical manual steps outlined in this report.</p>
+        
+        <div class="info-box">
+            <strong>Overall Status:</strong> <span class="status-warn">READY WITH CONDITIONS</span> — Core functionality complete, security hardening applied, bilingual content in place. Production deployment requires manual infrastructure changes (SSL, DB user, admin account, DNS).
+        </div>
+
+        <h2>Key Accomplishments</h2>
+        <ul class="checklist">
+            <li>Repository cloned and database seeded with template content</li>
+            <li>Polylang bilingual setup (Indonesian/English) with 8 pages per language</li>
+            <li>Custom post types: Layanan (Services), Advokat (Team), Testimoni (Testimonials), Dokumentasi (Gallery)</li>
+            <li>Security hardening: wp-config.php constants, nginx security headers, dev files removed, DB charset converted to utf8mb4</li>
+            <li>Contact Form 7 functional with PHP 8.3.37 compatibility verified</li>
+            <li>Testimonial carousel: 2-card design (quote + author), auto-scroll, responsive, 4 pairs/view</li>
+            <li>Legal pages: Privacy Policy & Terms & Conditions (ID/EN)</li>
+            <li>/layanan/ archive disabled with 301 redirect to homepage #layanan section</li>
+        </ul>
+
+        <h2>Critical Blockers for Production</h2>
+        <ul class="checklist">
+            <li class="critical">Default <code>admin</code> username must be replaced</li>
+            <li class="critical">Root database credentials must be replaced with dedicated user</li>
+            <li class="critical">Table prefix <code>wp_</code> must be randomized</li>
+            <li class="critical">SSL certificate must be configured (Let's Encrypt or paid)</li>
+            <li class="critical">HSTS header must be enabled after SSL</li>
+            <li class="critical">New unique salts must be generated</li>
+        </ul>
+    </div>
+
+    <!-- 2. Website Overview -->
+    <div class="page" id="website-overview">
+        <h1>2. Website Overview</h1>
+        
+        <h2>Site Architecture</h2>
+        <table>
+            <thead>
+                <tr><th>Component</th><th>Details</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>CMS</td><td>WordPress 7.1.5 (Note: Version anomaly detected — verify upstream source)</td></tr>
+                <tr><td>Theme</td><td>firma-hukum v1.0.25 (Custom, child-theme ready)</td></tr>
+                <tr><td>PHP Runtime</td><td>8.3.37 (Verified via X-Powered-By header & WP-CLI)</td></tr>
+                <tr><td>Database</td><td>MariaDB 10.6.23 | utf8mb4_unicode_ci</td></tr>
+                <tr><td>Web Server</td><td>Nginx (LocalWP) → Production: Nginx/Apache</td></tr>
+                <tr><td>Language</td><td>Polylang Pro-ready (ID primary, EN secondary)</td></tr>
+                <tr><td>Table Prefix</td><td><code>wp_</code> (Must change for production)</td></tr>
+            </tbody>
+        </table>
+
+        <h2>Page Structure (Bilingual)</h2>
+        <table>
+            <thead>
+                <tr><th>Indonesian (Primary)</th><th>English (Secondary)</th><th>Type</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Beranda</td><td>Home</td><td>Front Page (Custom)</td><td>✅ Complete</td></tr>
+                <tr><td>Layanan</td><td>Services</td><td>Archive (Disabled → Redirect to #layanan)</td><td>✅ Complete</td></tr>
+                <tr><td>Tentang Kami</td><td>About Us</td><td>Page</td><td>✅ Complete</td></tr>
+                <tr><td>Tim</td><td>Team</td><td>Archive (Advokat CPT)</td><td>✅ Complete</td></tr>
+                <tr><td>Wawasan Hukum</td><td>Legal Insights</td><td>Archive (Posts)</td><td>✅ Complete</td></tr>
+                <tr><td>Kontak</td><td>Contact</td><td>Page + CF7 Form</td><td>✅ Complete</td></tr>
+                <tr><td>Kebijakan Privasi</td><td>Privacy Policy</td><td>Page</td><td>✅ Complete</td></tr>
+                <tr><td>Syarat & Ketentuan</td><td>Terms & Conditions</td><td>Page</td><td>✅ Complete</td></tr>
+            </tbody>
+        </table>
+
+        <h2>Navigation Menus</h2>
+        <table>
+            <thead>
+                <tr><th>Location</th><th>Indonesian</th><th>English</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Primary Menu</td><td>Beranda, Layanan, Tentang Kami, Tim, Wawasan Hukum, Kontak</td><td>Home, Services, About Us, Team, Legal Insights, Contact</td></tr>
+                <tr><td>Footer Menu</td><td>Wawasan Hukum, Kontak, Kebijakan Privasi, Syarat & Ketentuan</td><td>Legal Insights, Contact, Privacy Policy, Terms & Conditions</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 3. Content Inventory -->
+    <div class="page" id="content-inventory">
+        <h1>3. Content Inventory</h1>
+        
+        <h2>Custom Post Types</h2>
+        <table>
+            <thead>
+                <tr><th>Post Type</th><th>Slug</th><th>Public Archive</th><th>Supports</th><th>Admin UI</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Layanan Hukum</td><td><code>layanan</code></td><td>❌ Disabled (301 → #layanan)</td><td>title, editor, thumbnail, excerpt, page-attributes</td><td>✅ Dashboard widget</td></tr>
+                <tr><td>Tim Advokat</td><td><code>advokat</code></td><td>✅ <code>/advokat/</code></td><td>title, editor, thumbnail, excerpt, page-attributes</td><td>✅ Dashboard widget</td></tr>
+                <tr><td>Testimoni</td><td><code>testimoni</code></td><td>❌ No archive</td><td>title, editor, thumbnail, excerpt, page-attributes</td><td>✅ Dashboard widget + Photo upload</td></tr>
+                <tr><td>Dokumentasi</td><td><code>dokumentasi</code></td><td>❌ No archive</td><td>title, thumbnail, page-attributes</td><td>✅ Dashboard widget</td></tr>
+            </tbody>
+        </table>
+
+        <h2>Testimonial System</h2>
+        <ul class="checklist">
+            <li>Display: Homepage carousel (two-card design: quote card + author card)</li>
+            <li>Height: Fixed pair 310px (Quote 220px + Author 90px)</li>
+            <li>Quotation marks: Literal <code>"</code> added in PHP output</li>
+            <li>Text alignment: Top-aligned (<code>justify-content: flex-start</code>)</li>
+            <li>Line clamping: 8 lines max with ellipsis</li>
+            <li>Carousel: 4 pairs/view, dots + arrows, autoplay, swipe, responsive (4/3/2/1)</li>
+            <li>Admin: Photo upload field, fallback to initials, newest first (date DESC), no limit</li>
+            <li>Source: Manual only (Google/Manual/Both selector in Customizer)</li>
+        </ul>
+
+        <h2>Contact Form (Contact Form 7)</h2>
+        <table>
+            <thead>
+                <tr><th>Field</th><th>Type</th><th>Required</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Your Name</td><td>text</td><td>Yes</td></tr>
+                <tr><td>Your Email</td><td>email</td><td>Yes</td></tr>
+                <tr><td>Subject</td><td>text</td><td>Yes</td></tr>
+                <tr><td>Message</td><td>textarea</td><td>No</td></tr>
+            </tbody>
+        </table>
+        <p>Form includes WhatsApp CTA button and Google Maps embed. Disclaimer text warns against sending confidential data before engagement.</p>
+
+        <h2>Plugins Active</h2>
+        <table>
+            <thead>
+                <tr><th>Plugin</th><th>Purpose</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Contact Form 7</td><td>Contact forms</td><td>✅ 6.2.6 (PHP 8.3 compatible)</td></tr>
+                <tr><td>Polylang</td><td>Bilingual (ID/EN)</td><td>✅ Active</td></tr>
+                <tr><td>Limit Login Attempts Reloaded</td><td>Brute force protection</td><td>✅ Active</td></tr>
+                <tr><td>LiteSpeed Cache</td><td>Performance caching</td><td>✅ Active</td></tr>
+                <tr><td>UpdraftPlus</td><td>Backups</td><td>✅ Active (configure for off-site in production)</td></tr>
+                <tr><td>WP Smush</td><td>Image optimization</td><td>✅ Active</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 4. Technical Stack & Configuration -->
+    <div class="page" id="technical-stack">
+        <h1>4. Technical Stack & Configuration</h1>
+        
+        <h2>wp-config.php Security Constants</h2>
+        <div class="code-block">define('DISALLOW_FILE_EDIT', true);
+define('FORCE_SSL_ADMIN', true);
+define('FORCE_SSL_LOGIN', true);
+define('WP_ENVIRONMENT_TYPE', 'production');
+define('WP_AUTO_UPDATE_CORE', 'minor');
+define('DB_CHARSET', 'utf8mb4');
+define('DB_COLLATE', 'utf8mb4_unicode_ci');
+define('WP_DEBUG', false);
+define('WP_DEBUG_DISPLAY', false);
+define('WP_DEBUG_LOG', false);</div>
+
+        <h2>Nginx Security Configuration (site.conf.hbs)</h2>
+        <div class="code-block"># Security Headers
+add_header X-Content-Type-Options "nosniff" always;
+add_header X-Frame-Options "SAMEORIGIN" always;
+add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+add_header Permissions-Policy "geolocation=(), microphone=(), camera=()" always;
+server_tokens off;
+
+# Block sensitive files
+location = /xmlrpc.php { return 404; }
+location ~* /wp-config\.php$ { return 404; }
+location ~* /readme\.html$ { return 404; }
+location ~* /license\.txt$ { return 404; }
+location ~* /template-seed\.sql$ { return 404; }
+location ~* /template-setup\.php$ { return 404; }
+location ~* /local-xdebuginfo\.php$ { return 404; }
+location ~* /wp-admin/install\.php$ { return 404; }
+location ~* /wp-admin/upgrade\.php$ { return 404; }
+
+# Block backup/debug directories
+location ~* /(backup|backups|debug)/ { return 404; }</div>
+
+        <h2>Database Configuration</h2>
+        <table>
+            <thead>
+                <tr><th>Setting</th><th>Current (Local)</th><th>Production Required</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>DB Name</td><td>local</td><td>Dedicated name (e.g., <code>fh_prod</code>)</td></tr>
+                <tr><td>DB User</td><td>root</td><td>Dedicated user (e.g., <code>fh_user</code>)</td></tr>
+                <tr><td>DB Password</td><td>root</td><td>Strong random password (32+ chars)</td></tr>
+                <tr><td>DB Host</td><td>127.0.0.1:10004</td><td>Production host:port</td></tr>
+                <tr><td>Charset</td><td>utf8mb4</td><td>utf8mb4</td></tr>
+                <tr><td>Collation</td><td>utf8mb4_unicode_ci</td><td>utf8mb4_unicode_ci</td></tr>
+                <tr><td>Table Prefix</td><td>wp_</td><td>Random (e.g., <code>fh7x9_</code>)</td></tr>
+            </tbody>
+        </table>
+
+        <h2>Theme Customization Points</h2>
+        <ul>
+            <li><strong>functions.php</strong> — All CPT registration, testimonial carousel, dashboard widgets, security flush rules</li>
+            <li><strong>front-page.php</strong> — Homepage sections (Hero, Services, Team, Testimonials, Insights, CTA)</li>
+            <li><strong>footer.php</strong> — Footer with dynamic menus, legal links, copyright</li>
+            <li><strong>style.css</strong> — Theme metadata, base styles</li>
+            <li><strong>Customizer</strong> — Contact info, maps, home content, about page, testimonial source selector</li>
+        </ul>
+    </div>
+
+    <!-- 5. Security Audit Summary -->
+    <div class="page" id="security-audit">
+        <h1>5. Security Audit Summary</h1>
+        
+        <h2>Completed Hardening</h2>
+        <table>
+            <thead>
+                <tr><th>Area</th><th>Measure</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>File Editing</td><td>DISALLOW_FILE_EDIT = true</td><td class="status-ok">✅ Active</td></tr>
+                <tr><td>Admin SSL</td><td>FORCE_SSL_ADMIN + FORCE_SSL_LOGIN</td><td class="status-ok">✅ Active</td></tr>
+                <tr><td>Environment</td><td>WP_ENVIRONMENT_TYPE = production</td><td class="status-ok">✅ Active</td></tr>
+                <tr><td>Debug</td><td>All debug constants disabled</td><td class="status-ok">✅ Disabled</td></tr>
+                <tr><td>Auto Updates</td><td>Minor core updates only</td><td class="status-ok">✅ Configured</td></tr>
+                <tr><td>DB Charset</td><td>utf8mb4 + utf8mb4_unicode_ci</td><td class="status-ok">✅ Converted (19 tables)</td></tr>
+                <tr><td>XML-RPC</td><td>Blocked via nginx (404)</td><td class="status-ok">✅ Blocked</td></tr>
+                <tr><td>Sensitive Files</td><td>wp-config.php, readme.html, license.txt, dev files blocked</td><td class="status-ok">✅ Blocked</td></tr>
+                <tr><td>Install/Upgrade</td><td>Scripts blocked</td><td class="status-ok">✅ Blocked</td></tr>
+                <tr><td>Backup Dirs</td><td>Blocked via nginx</td><td class="status-ok">✅ Blocked</td></tr>
+                <tr><td>Dev Files</td><td>template-seed.sql, template-setup.php, local-xdebuginfo.php removed</td><td class="status-ok">✅ Removed</td></tr>
+                <tr><td>Brute Force</td><td>Limit Login Attempts Reloaded active</td><td class="status-ok">✅ Active</td></tr>
+                <tr><td>Server Tokens</td><td>server_tokens off</td><td class="status-ok">✅ Hidden</td></tr>
+                <tr><td>Security Headers</td><td>X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy</td><td class="status-ok">✅ Configured</td></tr>
+            </tbody>
+        </table>
+
+        <h2>Remaining Production Requirements</h2>
+        <table>
+            <thead>
+                <tr><th>Priority</th><th>Issue</th><th>Risk</th><th>Action</th></tr>
+            </thead>
+            <tbody>
+                <tr><td class="status-critical">CRITICAL</td><td>Default <code>admin</code> username</td><td>High — Brute force target</td><td>Create new admin, delete <code>admin</code></td></tr>
+                <tr><td class="status-critical">CRITICAL</td><td>Root DB credentials</td><td>High — Full DB access</td><td>Create dedicated DB user with limited privs</td></tr>
+                <tr><td class="status-critical">CRITICAL</td><td>Table prefix <code>wp_</code></td><td>Medium — SQLi reconnaissance</td><td>Change to random prefix (fresh install or search/replace)</td></tr>
+                <tr><td class="status-critical">CRITICAL</td><td>Weak/non-unique salts</td><td>Medium — Session hijacking</td><td>Generate new from WP API</td></tr>
+                <tr><td class="status-critical">CRITICAL</td><td>No HTTPS/SSL</td><td>High — Data interception</td><td>Configure Let's Encrypt or paid cert</td></tr>
+                <tr><td class="status-warn">HIGH</td><td>HSTS disabled</td><td>Medium — No forced HTTPS</td><td>Enable after SSL active</td></tr>
+                <tr><td class="status-warn">HIGH</td><td>No 2FA</td><td>Medium — Account takeover</td><td>Install two-factor plugin</td></tr>
+                <tr><td class="status-warn">MEDIUM</td><td>No WAF</td><td>Medium — App-layer attacks</td><td>Cloudflare/ModSecurity</td></tr>
+                <tr><td class="status-warn">MEDIUM</td><td>No off-site backups</td><td>Medium — Data loss</td><td>UpdraftPlus → S3/GDrive</td></tr>
+                <tr><td class="status-warn">MEDIUM</td><td>No CSP header</td><td>Low — XSS mitigation</td><td>Configure based on theme/plugin needs</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 6. Production Deployment Checklist -->
+    <div class="page" id="production-checklist">
+        <h1>6. Production Deployment Checklist</h1>
+        
+        <h2>Pre-Deployment (Local/Staging)</h2>
+        <ul class="checklist">
+            <li class="pending">Export database (wp-cli: <code>wp db export</code>)</li>
+            <li class="pending">Export uploads folder (<code>wp-content/uploads</code>)</li>
+            <li class="pending">Export theme folder (<code>wp-content/themes/firma-hukum</code>)</li>
+            <li class="pending">Export plugins list (<code>wp plugin list --format=csv</code>)</li>
+            <li class="pending">Generate new salts (<code>https://api.wordpress.org/secret-key/1.1/salt/</code>)</li>
+            <li class="pending">Prepare production wp-config.php with new DB credentials & salts</li>
+        </ul>
+
+        <h2>Server Provisioning</h2>
+        <ul class="checklist">
+            <li class="pending">Provision VPS/Cloud instance (min 2GB RAM, 2 vCPU)</li>
+            <li class="pending">Install LEMP stack (Nginx, PHP 8.3+, MariaDB 10.6+)</li>
+            <li class="pending">Configure PHP-FPM pools</li>
+            <li class="pending">Create dedicated DB user & database</li>
+            <li class="pending">Configure Nginx with production config (from .hbs template)</li>
+            <li class="pending">Obtain SSL certificate (Let's Encrypt: <code>certbot --nginx</code>)</li>
+            <li class="pending">Enable HSTS in Nginx (uncomment Strict-Transport-Security)</li>
+            <li class="pending">Configure firewall (UFW: allow 22, 80, 443)</li>
+            <li class="pending">Set up fail2ban for SSH + WordPress</li>
+        </ul>
+
+        <h2>Deployment</h2>
+        <ul class="checklist">
+            <li class="pending">Upload theme to <code>/var/www/firma-hukum/wp-content/themes/firma-hukum</code></li>
+            <li class="pending">Upload uploads to <code>/var/www/firma-hukum/wp-content/uploads</code></li>
+            <li class="pending">Create wp-config.php with production values</li>
+            <li class="pending">Import database (<code>wp db import</code>)</li>
+            <li class="pending">Search/replace URLs (<code>wp search-replace 'http://firma-hukum.local' 'https://yourdomain.com' --skip-columns=guid</code>)</li>
+            <li class="pending">Flush rewrite rules (<code>wp rewrite flush --hard</code>)</li>
+            <li class="pending">Install required plugins via WP-CLI or admin</li>
+            <li class="pending">Activate theme</li>
+            <li class="pending">Configure Polylang languages (ID/EN)</li>
+            <li class="pending">Assign menus to locations</li>
+            <li class="pending">Create new admin user, delete <code>admin</code></li>
+            <li class="pending">Verify all pages load correctly</li>
+            <li class="pending">Test contact form submission</li>
+            <li class="pending">Test bilingual switching</li>
+            <li class="pending">Test testimonial carousel</li>
+        </ul>
+
+        <h2>Post-Deployment</h2>
+        <ul class="checklist">
+            <li class="pending">Configure UpdraftPlus for off-site backups (S3/GDrive/Dropbox)</li>
+            <li class="pending">Install & configure 2FA plugin</li>
+            <li class="pending">Configure WAF (Cloudflare free tier recommended)</li>
+            <li class="pending">Set up monitoring (UptimeRobot, Pingdom, or similar)</li>
+            <li class="pending">Configure CSP header (test thoroughly)</li>
+            <li class="pending">Submit sitemap to Google Search Console</li>
+            <li class="pending">Verify analytics tracking (GA4/GTM)</li>
+        </ul>
+    </div>
+
+    <!-- 7. Installation Guide -->
+    <div class="page" id="installation-guide">
+        <h1>7. Production Installation Guide</h1>
+        
+        <h2>Method 1: WP-CLI Automated Deployment (Recommended)</h2>
+        <div class="code-block">#!/bin/bash
+# deploy-firma-hukum.sh
+# Run on production server after LEMP stack is ready
+
+set -e
+
+DOMAIN="yourdomain.com"
+DB_NAME="fh_prod"
+DB_USER="fh_user"
+DB_PASS="$(openssl rand -base64 32)"
+WP_PATH="/var/www/firma-hukum"
+
+echo "=== Creating database ==="
+mysql -u root -p -e "CREATE DATABASE ${DB_NAME} CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+mysql -u root -p -e "CREATE USER '${DB_USER}'@'localhost' IDENTIFIED BY '${DB_PASS}';"
+mysql -u root -p -e "GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER, INDEX ON ${DB_NAME}.* TO '${DB_USER}'@'localhost';"
+mysql -u root -p -e "FLUSH PRIVILEGES;"
+
+echo "=== Downloading WordPress ==="
+wp core download --path="${WP_PATH}" --locale=id_ID --allow-root
+
+echo "=== Creating wp-config.php ==="
+wp config create --path="${WP_PATH}" \
+    --dbname="${DB_NAME}" --dbuser="${DB_USER}" --dbpass="${DB_PASS}" \
+    --dbhost="localhost" --dbprefix="fh7x9_" --locale=id_ID --allow-root
+
+# Add security constants
+wp config set DISALLOW_FILE_EDIT true --raw --path="${WP_PATH}" --allow-root
+wp config set FORCE_SSL_ADMIN true --raw --path="${WP_PATH}" --allow-root
+wp config set FORCE_SSL_LOGIN true --raw --path="${WP_PATH}" --allow-root
+wp config set WP_ENVIRONMENT_TYPE production --path="${WP_PATH}" --allow-root
+wp config set WP_AUTO_UPDATE_CORE minor --path="${WP_PATH}" --allow-root
+wp config set DB_CHARSET utf8mb4 --path="${WP_PATH}" --allow-root
+wp config set DB_COLLATE utf8mb4_unicode_ci --path="${WP_PATH}" --allow-root
+wp config set WP_DEBUG false --raw --path="${WP_PATH}" --allow-root
+
+# Generate and set salts
+SALTS=$(curl -s https://api.wordpress.org/secret-key/1.1/salt/)
+echo "${SALTS}" >> "${WP_PATH}/wp-config.php"
+
+echo "=== Installing WordPress ==="
+wp core install --path="${WP_PATH}" \
+    --url="https://${DOMAIN}" \
+    --title="Firma Hukum" \
+    --admin_user="fh_admin_$(openssl rand -hex 4)" \
+    --admin_password="$(openssl rand -base64 24)" \
+    --admin_email="admin@${DOMAIN}" \
+    --skip-email --allow-root
+
+echo "=== Installing plugins ==="
+wp plugin install contact-form-7 polylang limit-login-attempts-reloaded litespeed-cache updraftplus wp-smushit --activate --path="${WP_PATH}" --allow-root
+
+echo "=== Installing theme ==="
+# Upload theme via rsync/scp first, then:
+wp theme activate firma-hukum --path="${WP_PATH}" --allow-root
+
+echo "=== Importing content ==="
+wp db import firma-hukum-local.sql --path="${WP_PATH}" --allow-root
+wp search-replace "http://firma-hukum.local" "https://${DOMAIN}" --skip-columns=guid --path="${WP_PATH}" --allow-root
+wp rewrite flush --hard --path="${WP_PATH}" --allow-root
+
+echo "=== Configuring Polylang ==="
+# Requires manual steps or WP-CLI polylang commands
+# wp polylang language create id --name=Indonesian --locale=id_ID --path="${WP_PATH}" --allow-root
+# wp polylang language create en --name=English --locale=en_US --path="${WP_PATH}" --allow-root
+
+echo "=== Deployment complete ==="
+echo "Admin user: fh_admin_xxxx"
+echo "Admin password: (generated above)"
+echo "DB password: ${DB_PASS}"
+echo "SAVE THESE CREDENTIALS SECURELY!"</div>
+
+        <h2>Method 2: Manual Deployment (Step-by-Step)</h2>
+        
+        <h3>Step 1: Server Preparation</h3>
+        <ol>
+            <li>Provision Ubuntu 22.04/24.04 LTS server</li>
+            <li>Update system: <code>apt update && apt upgrade -y</code></li>
+            <li>Install LEMP: <code>apt install nginx php8.3-fpm php8.3-mysql php8.3-xml php8.3-gd php8.3-mbstring php8.3-curl php8.3-zip php8.3-intl mariadb-server certbot python3-certbot-nginx</code></li>
+            <li>Secure MariaDB: <code>mysql_secure_installation</code></li>
+        </ol>
+
+        <h3>Step 2: Database Setup</h3>
+        <div class="code-block">mysql -u root -p
+CREATE DATABASE fh_prod CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER 'fh_user'@'localhost' IDENTIFIED BY 'STRONG_RANDOM_PASSWORD_32_CHARS';
+GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER, INDEX ON fh_prod.* TO 'fh_user'@'localhost';
+FLUSH PRIVILEGES;
+EXIT;</div>
+
+        <h3>Step 3: Nginx Configuration</h3>
+        <p>Copy <code>conf/nginx/site.conf.hbs</code> from LocalWP to <code>/etc/nginx/sites-available/firma-hukum</code>, replace <code>{{site_url}}</code> with your domain, enable:</p>
+        <div class="code-block">ln -s /etc/nginx/sites-available/firma-hukum /etc/nginx/sites-enabled/
+nginx -t && systemctl reload nginx</div>
+
+        <h3>Step 4: SSL Certificate</h3>
+        <div class="code-block">certbot --nginx -d yourdomain.com -d www.yourdomain.com
+# Enable HSTS after cert is working:
+# Add to nginx server block:
+# add_header Strict-Transport-Security "max-age=31536000; includeSubDomains; preload" always;</div>
+
+        <h3>Step 5: WordPress Install</h3>
+        <ol>
+            <li>Download WP: <code>wp core download --path=/var/www/firma-hukum --locale=id_ID</code></li>
+            <li>Create wp-config.php with production DB credentials (see template below)</li>
+            <li>Upload theme folder to <code>wp-content/themes/firma-hukum</code></li>
+            <li>Upload uploads folder to <code>wp-content/uploads</code></li>
+            <li>Import database: <code>wp db import backup.sql</code></li>
+            <li>Search/replace URLs: <code>wp search-replace 'http://firma-hukum.local' 'https://yourdomain.com' --skip-columns=guid</code></li>
+            <li>Flush rewrites: <code>wp rewrite flush --hard</code></li>
+        </ol>
+
+        <h3>Production wp-config.php Template</h3>
+        <div class="code-block"><?php
+define('DB_NAME', 'fh_prod');
+define('DB_USER', 'fh_user');
+define('DB_PASSWORD', 'STRONG_RANDOM_PASSWORD_32_CHARS');
+define('DB_HOST', 'localhost');
+define('DB_CHARSET', 'utf8mb4');
+define('DB_COLLATE', 'utf8mb4_unicode_ci');
+$table_prefix = 'fh7x9_';
+
+// SECURITY CONSTANTS
+define('DISALLOW_FILE_EDIT', true);
+define('FORCE_SSL_ADMIN', true);
+define('FORCE_SSL_LOGIN', true);
+define('WP_ENVIRONMENT_TYPE', 'production');
+define('WP_AUTO_UPDATE_CORE', 'minor');
+define('WP_DEBUG', false);
+define('WP_DEBUG_DISPLAY', false);
+define('WP_DEBUG_LOG', false);
+
+// GENERATE NEW SALTS FROM: https://api.wordpress.org/secret-key/1.1/salt/
+define('AUTH_KEY',         '...');
+define('SECURE_AUTH_KEY',  '...');
+define('LOGGED_IN_KEY',    '...');
+define('NONCE_KEY',        '...');
+define('AUTH_SALT',        '...');
+define('SECURE_AUTH_SALT', '...');
+define('LOGGED_IN_SALT',   '...');
+define('NONCE_SALT',       '...');
+
+define('WP_DEBUG', false);
+if (!defined('ABSPATH')) define('ABSPATH', __DIR__ . '/');
+require_once ABSPATH . 'wp-settings.php';</div>
+
+        <h3>Step 6: Post-Install Configuration</h3>
+        <ol>
+            <li>Login to <code>https://yourdomain.com/wp-admin</code></li>
+            <li>Create new admin user, delete default <code>admin</code></li>
+            <li>Plugins → Install Required: Contact Form 7, Polylang, Limit Login Attempts Reloaded, LiteSpeed Cache, UpdraftPlus, WP Smush</li>
+            <li>Appearance → Themes → Activate <code>firma-hukum</code></li>
+            <li>Settings → Permalinks → Save Changes (flushes rewrites)</li>
+            <li>Polylang → Languages → Add Indonesian (id_ID) and English (en_US)</li>
+            <li>Appearance → Menus → Assign Primary & Footer menus for both languages</li>
+            <li>Contact → Contact Forms → Verify CF7 form ID matches theme</li>
+            <li>UpdraftPlus → Settings → Configure remote storage (S3/GDrive)</li>
+            <li>Install 2FA plugin (e.g., "Two-Factor" or "WP 2FA")</li>
+            <li>Test all functionality (see Section 8)</li>
+        </ol>
+    </div>
+
+    <!-- 8. Post-Deployment Verification -->
+    <div class="page" id="post-deployment">
+        <h1>8. Post-Deployment Verification</h1>
+        
+        <h2>Functional Testing Checklist</h2>
+        <table>
+            <thead>
+                <tr><th>Test</th><th>Steps</th><th>Expected</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Homepage loads</td><td>Visit <code>https://yourdomain.com/</code></td><td>Hero, Services, Team, Testimonials, Insights, CTA sections render</td><td class="pending">☐</td></tr>
+                <tr><td>English homepage</td><td>Visit <code>https://yourdomain.com/en/</code></td><td>All content translated, menus in English</td><td class="pending">☐</td></tr>
+                <tr><td>Language switcher</td><td>Click ID/EN in header</td><td>Switches language, preserves page context</td><td class="pending">☐</td></tr>
+                <tr><td>Services section</td><td>Scroll to #layanan or click menu</td><td>Shows services from CPT (or placeholder)</td><td class="pending">☐</td></tr>
+                <tr><td>Team page</td><td>Visit <code>/tim/</code> / <code>/team/</code></td><td>Advokat archive displays</td><td class="pending">☐</td></tr>
+                <tr><td>Legal Insights</td><td>Visit <code>/wawasan-hukum/</code> / <code>/legal-insights/</code></td><td>Posts archive displays</td><td class="pending">☐</td></tr>
+                <tr><td>Contact form</td><td>Submit test message</td><td>Email received, success message shown</td><td class="pending">☐</td></tr>
+                <tr><td>WhatsApp button</td><td>Click "Konsultasi via WhatsApp"</td><td>Opens WhatsApp with pre-filled message</td><td class="pending">☐</td></tr>
+                <tr><td>Google Maps</td><td>Click "Buka di Google Maps"</td><td>Opens maps in new tab</td><td class="pending">☐</td></tr>
+                <tr><td>Privacy Policy</td><td>Visit <code>/kebijakan-privasi/</code></td><td>Full legal content displays</td><td class="pending">☐</td></tr>
+                <tr><td>Terms & Conditions</td><td>Visit <code>/syarat-ketentuan/</code></td><td>Full legal content displays</td><td class="pending">☐</td></tr>
+                <tr><td>Testimonial carousel</td><td>Check homepage</td><td>4 pairs visible, auto-scroll, dots/arrows work, swipe on mobile</td><td class="pending">☐</td></tr>
+                <tr><td>Footer menus</td><td>Check footer links</td><td>All legal pages linked correctly (ID/EN)</td><td class="pending">☐</td></tr>
+                <tr><td>Admin access</td><td>Login to <code>/wp-admin</code></td><td>New admin works, old <code>admin</code> deleted</td><td class="pending">☐</td></tr>
+                <tr><td>Dashboard widgets</td><td>Check WP Dashboard</td><td>"Input Konten Website" widget visible</td><td class="pending">☐</td></tr>
+                <tr><td>Testimonial admin</td><td>Add new testimoni with photo</td><td>Photo uploads, appears on homepage</td><td class="pending">☐</td></tr>
+            </tbody>
+        </table>
+
+        <h2>Security Verification</h2>
+        <table>
+            <thead>
+                <tr><th>Check</th><th>Method</th><th>Pass Criteria</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>HTTPS enforced</td><td>Visit <code>http://yourdomain.com</code></td><td>Redirects to HTTPS</td><td class="pending">☐</td></tr>
+                <tr><td>HSTS header</td><td><code>curl -I https://yourdomain.com</code></td><td>Strict-Transport-Security present</td><td class="pending">☐</td></tr>
+                <tr><td>Security headers</td><td><code>curl -I https://yourdomain.com</code></td><td>X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy</td><td class="pending">☐</td></tr>
+                <tr><td>XML-RPC blocked</td><td>Visit <code>/xmlrpc.php</code></td><td>Returns 404</td><td class="pending">☐</td></tr>
+                <tr><td>wp-config.php blocked</td><td>Visit <code>/wp-config.php</code></td><td>Returns 404</td><td class="pending">☐</td></tr>
+                <tr><td>File editing disabled</td><td>Appearance → Theme File Editor</td><td>Not accessible</td><td class="pending">☐</td></tr>
+                <tr><td>Admin over HTTPS only</td><td>Login via HTTP</td><td>Redirects to HTTPS</td><td class="pending">☐</td></tr>
+                <tr><td>Login brute force</td><td>Fail login 5x</td><td>IP blocked (Limit Login Attempts)</td><td class="pending">☐</td></tr>
+                <tr><td>2FA enabled</td><td>Login as admin</td><td>2FA challenge presented</td><td class="pending">☐</td></tr>
+                <tr><td>Backup runs</td><td>UpdraftPlus → Backup Now</td><td>Completes, files in remote storage</td><td class="pending">☐</td></tr>
+            </tbody>
+        </table>
+
+        <h2>Performance Baseline</h2>
+        <table>
+            <thead>
+                <tr><th>Metric</th><th>Target</th><th>Tool</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>TTFB</td><td>&lt; 200ms</td><td>WebPageTest / GTmetrix</td><td class="pending">☐</td></tr>
+                <tr><td>LCP</td><td>&lt; 2.5s</td><td>PageSpeed Insights</td><td class="pending">☐</td></tr>
+                <tr><td>CLS</td><td>&lt; 0.1</td><td>PageSpeed Insights</td><td class="pending">☐</td></tr>
+                <tr><td>Mobile Score</td><td>&gt; 90</td><td>PageSpeed Insights</td><td class="pending">☐</td></tr>
+                <tr><td>Desktop Score</td><td>&gt; 95</td><td>PageSpeed Insights</td><td class="pending">☐</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 9. Maintenance & Monitoring -->
+    <div class="page" id="maintenance">
+        <h1>9. Maintenance & Monitoring</h1>
+        
+        <h2>Daily</h2>
+        <ul class="checklist">
+            <li class="pending">Uptime monitoring (UptimeRobot/Pingdom — 5 min intervals)</li>
+            <li class="pending">Error log review (Nginx, PHP-FPM, WordPress debug.log if enabled)</li>
+        </ul>
+
+        <h2>Weekly</h2>
+        <ul class="checklist">
+            <li class="pending">WordPress core/plugin/theme updates (test in staging first)</li>
+            <li class="pending">Backup verification (restore test to staging)</li>
+            <li class="pending">Security scan (Wordfence/Sucuri or WP-CLI <code>wp vuln scan</code>)</li>
+            <li class="pending">Performance check (PageSpeed/CWV)</li>
+        </ul>
+
+        <h2>Monthly</h2>
+        <ul class="checklist">
+            <li class="pending">Full backup restore drill</li>
+            <li class="pending">User account audit (remove inactive, check 2FA)</li>
+            <li class="pending">Database optimization (<code>wp db optimize</code>)</li>
+            <li class="pending">Log rotation check</li>
+            <li class="pending">SSL certificate expiry check</li>
+        </ul>
+
+        <h2>Quarterly</h2>
+        <ul class="checklist">
+            <li class="pending">Penetration testing (automated or manual)</li>
+            <li class="pending">Review and update CSP header</li>
+            <li class="pending">PHP version upgrade planning</li>
+            <li class="pending">Disaster recovery plan review</li>
+        </ul>
+
+        <h2>Recommended Monitoring Stack</h2>
+        <table>
+            <thead>
+                <tr><th>Layer</th><th>Tool</th><th>Purpose</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Uptime</td><td>UptimeRobot (free) / Pingdom</td><td>5-min interval checks, alert via email/Slack</td></tr>
+                <tr><td>Performance</td><td>PageSpeed Insights API / SpeedCurve</td><td>Daily CWV tracking</td></tr>
+                <tr><td>Errors</td><td>Sentry (WP plugin) / Logtail</td><td>PHP/JS error tracking</td></tr>
+                <tr><td>Security</td><td>Wordfence / Sucuri Scanner</td><td>Malware scan, firewall, login monitoring</td></tr>
+                <tr><td>Server</td><td>Netdata / Prometheus + Grafana</td><td>CPU, RAM, Disk, Nginx, PHP-FPM, DB metrics</td></tr>
+                <tr><td>Backups</td><td>UpdraftPlus + Healthchecks.io</td><td>Backup success/failure ping</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 10. Appendices -->
+    <div class="page" id="appendices">
+        <h1>10. Appendices</h1>
+        
+        <h2>Appendix A: File Structure</h2>
+        <div class="code-block">firma-hukum/
+├── app/
+│   └── public/
+│       ├── wp-config.php                 # Production-hardened config
+│       ├── wp-content/
+│       │   ├── themes/
+│       │   │   └── firma-hukum/          # Custom theme
+│       │   │       ├── functions.php     # CPTs, carousel, widgets, security
+│       │   │       ├── front-page.php    # Homepage template
+│       │   │       ├── footer.php        # Footer template
+│       │   │       ├── style.css         # Theme metadata + base styles
+│       │   │       ├── screenshot.png
+│       │   │       └── assets/           # CSS, JS, images
+│       │   ├── plugins/                  # Active plugins
+│       │   ├── uploads/                  # Media library
+│       │   └── mu-plugins/               # Must-use (if any)
+│       └── conf/
+│           └── nginx/
+│               └── site.conf.hbs         # Nginx template with security
+├── template-seed.sql                     # Database seed (REMOVED in production)
+├── template-setup.php                    # Setup script (REMOVED in production)
+└── README.md</div>
+
+        <h2>Appendix B: Key WP-CLI Commands Reference</h2>
+        <div class="code-block"># Backup
+wp db export --add-drop-table
+tar -czf uploads-backup.tar.gz wp-content/uploads
+
+# Deploy
+wp core download --path=/var/www/firma-hukum --locale=id_ID
+wp config create --dbname=... --dbuser=... --dbpass=... --dbprefix=fh7x9_
+wp core install --url=https://domain.com --title="Firma Hukum" --admin_user=... --admin_password=... --admin_email=...
+wp plugin install contact-form-7 polylang limit-login-attempts-reloaded litespeed-cache updraftplus wp-smushit --activate
+wp theme activate firma-hukum
+wp db import backup.sql
+wp search-replace 'http://firma-hukum.local' 'https://domain.com' --skip-columns=guid
+wp rewrite flush --hard
+
+# Maintenance
+wp plugin update --all
+wp theme update --all
+wp core update
+wp db optimize
+wp cache flush
+
+# Security
+wp user list --role=administrator
+wp user delete admin --reassign=new_admin
+wp option get blog_public
+wp vuln scan</div>
+
+        <h2>Appendix C: Nginx Production Config (from site.conf.hbs)</h2>
+        <div class="code-block">server {
+    listen 80;
+    listen [::]:80;
+    server_name yourdomain.com www.yourdomain.com;
+    return 301 https://$server_name$request_uri;
+}
+
+server {
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name yourdomain.com www.yourdomain.com;
+    root /var/www/firma-hukum;
+    index index.php index.html;
+
+    ssl_certificate /etc/letsencrypt/live/yourdomain.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/yourdomain.com/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_ciphers HIGH:!aNULL:!MD5;
+
+    # HSTS
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains; preload" always;
+
+    # Security Headers
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-Frame-Options "SAMEORIGIN" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header Permissions-Policy "geolocation=(), microphone=(), camera=()" always;
+    server_tokens off;
+
+    # Block sensitive
+    location = /xmlrpc.php { return 404; }
+    location ~* /wp-config\.php$ { return 404; }
+    location ~* /readme\.html$ { return 404; }
+    location ~* /license\.txt$ { return 404; }
+    location ~* /wp-admin/install\.php$ { return 404; }
+    location ~* /wp-admin/upgrade\.php$ { return 404; }
+    location ~* /(backup|backups|debug)/ { return 404; }
+
+    location / {
+        try_files $uri $uri/ /index.php?$args;
+    }
+
+    location ~ \.php$ {
+        fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        include fastcgi_params;
+        fastcgi_read_timeout 300;
+    }
+
+    # Cache static assets
+    location ~* \.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2)$ {
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+    }
+
+    # Deny access to hidden files
+    location ~ /\. { return 404; }
+}</div>
+
+        <h2>Appendix D: Environment Variables for CI/CD</h2>
+        <div class="code-block"># GitHub Actions / GitLab CI / Deployer.php variables
+WP_ENV=production
+WP_HOME=https://yourdomain.com
+WP_SITEURL=https://yourdomain.com
+DB_NAME=fh_prod
+DB_USER=fh_user
+DB_PASSWORD=${{ secrets.DB_PASSWORD }}
+DB_HOST=localhost
+DB_PREFIX=fh7x9_
+WP_ADMIN_USER=${{ secrets.ADMIN_USER }}
+WP_ADMIN_PASSWORD=${{ secrets.ADMIN_PASSWORD }}
+WP_ADMIN_EMAIL=admin@yourdomain.com
+SSL_EMAIL=admin@yourdomain.com
+AWS_S3_BUCKET=backup-bucket
+AWS_ACCESS_KEY_ID=${{ secrets.AWS_KEY }}
+AWS_SECRET_ACCESS_KEY=${{ secrets.AWS_SECRET }}
+UPDRAFTPLUS_S3_BUCKET=backup-bucket</div>
+
+        <div class="footer">
+            <p><strong>Firma Hukum — Production Readiness Report</strong></p>
+            <p>Generated December 2026 | OpenBot Development Team</p>
+            <p>This document contains sensitive configuration details. Handle securely.</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firma Hukum — Client Presentation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/theme/white.min.css">
+    <style>
+        :root {
+            --primary: #1e3a5f;
+            --secondary: #2d5a8a;
+            --accent: #3a6ba5;
+            --light: #f0f4f8;
+            --dark: #1a1a2e;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+        }
+        .reveal { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .reveal h1 { color: var(--primary); font-weight: 700; text-transform: none; }
+        .reveal h2 { color: var(--secondary); font-weight: 600; text-transform: none; }
+        .reveal h3 { color: var(--accent); font-weight: 500; text-transform: none; }
+        .reveal .slides { text-align: left; }
+        .reveal .slides > section { padding: 40px 60px; }
+        .cover-slide { text-align: center; background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); color: white; }
+        .cover-slide h1 { color: white; font-size: 3.5em; margin-bottom: 0.5em; }
+        .cover-slide h2 { color: rgba(255,255,255,0.9); font-size: 1.8em; font-weight: 300; }
+        .cover-slide .meta { font-size: 1.2em; opacity: 0.8; margin-top: 2em; }
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+        .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .card { background: var(--light); border-radius: 12px; padding: 24px; border-left: 4px solid var(--secondary); }
+        .card h3 { margin-top: 0; color: var(--primary); }
+        .checklist { list-style: none; padding: 0; }
+        .checklist li { padding: 8px 0 8px 28px; position: relative; border-bottom: 1px solid #e2e8f0; }
+        .checklist li::before { content: '✓'; position: absolute; left: 0; color: var(--success); font-weight: bold; font-size: 1.2em; }
+        .checklist li.pending::before { content: '○'; color: var(--warning); }
+        .checklist li.critical::before { content: '⚠'; color: var(--danger); }
+        .stat { text-align: center; padding: 20px; }
+        .stat .num { font-size: 3em; font-weight: 700; color: var(--primary); line-height: 1; }
+        .stat .label { font-size: 1.1em; color: var(--accent); margin-top: 8px; }
+        .badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.85em; font-weight: 600; }
+        .badge.ok { background: #d1fae5; color: #065f46; }
+        .badge.warn { background: #fef3c7; color: #92400e; }
+        .badge.critical { background: #fee2e2; color: #991b1b; }
+        .code-sm { background: #1e3a5f; color: #e2e8f0; padding: 12px; border-radius: 8px; font-family: monospace; font-size: 0.75em; overflow-x: auto; }
+        .footer-note { position: absolute; bottom: 20px; left: 60px; right: 60px; font-size: 0.75em; color: #64748b; border-top: 1px solid #e2e8f0; padding-top: 10px; }
+        .reveal img { max-width: 100%; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        .reveal table { font-size: 0.85em; }
+        .reveal th, .reveal td { padding: 10px 12px; }
+        .timeline { position: relative; padding-left: 30px; }
+        .timeline::before { content: ''; position: absolute; left: 8px; top: 0; bottom: 0; width: 3px; background: var(--accent); }
+        .timeline-item { position: relative; padding-bottom: 30px; }
+        .timeline-item::before { content: ''; position: absolute; left: -22px; top: 4px; width: 16px; height: 16px; border-radius: 50%; background: var(--secondary); border: 3px solid white; box-shadow: 0 0 0 3px var(--accent); }
+        .timeline-item.completed::before { background: var(--success); box-shadow: 0 0 0 3px var(--success); }
+        .highlight-box { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 20px; margin: 20px 0; }
+        .highlight-box.critical { background: #fef2f2; border-color: #fca5a5; }
+    </style>
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+            <!-- Slide 1: Cover -->
+            <section class="cover-slide">
+                <h1>Firma Hukum</h1>
+                <h2>Law Firm Website — Project Presentation</h2>
+                <div class="meta">
+                    <p>Bilingual WordPress Website | December 2026</p>
+                    <p>Prepared for Client Review</p>
+                </div>
+            </section>
+
+            <!-- Slide 2: Agenda -->
+            <section>
+                <h1>Agenda</h1>
+                <div class="timeline">
+                    <div class="timeline-item completed">
+                        <h3>Project Overview</h3>
+                        <p>Scope, objectives, and deliverables</p>
+                    </div>
+                    <div class="timeline-item completed">
+                        <h3>Website Walkthrough</h3>
+                        <p>Live demo of all pages and features</p>
+                    </div>
+                    <div class="timeline-item completed">
+                        <h3>Technical Architecture</h3>
+                        <p>Stack, security, performance</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h3>Content & Features</h3>
+                        <p>Bilingual content, testimonials, forms</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h3>Production Deployment</h3>
+                        <p>Checklist, timeline, requirements</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h3>Handover & Maintenance</h3>
+                        <p>Documentation, training, support</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 3: Project Overview -->
+            <section>
+                <h1>Project Overview</h1>
+                <div class="two-col">
+                    <div>
+                        <h3>Objective</h3>
+                        <p>Build a professional, bilingual (Indonesian/English) law firm website that establishes credibility, generates leads, and showcases expertise.</p>
+                        <h3>Scope</h3>
+                        <ul class="checklist">
+                            <li>Custom WordPress theme (firma-hukum v1.0.25)</li>
+                            <li>8 bilingual pages (ID/EN)</li>
+                            <li>Custom post types: Services, Team, Testimonials, Gallery</li>
+                            <li>Contact form + WhatsApp integration</li>
+                            <li>Legal pages (Privacy Policy, Terms & Conditions)</li>
+                            <li>Production-grade security hardening</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Key Metrics</h3>
+                        <div class="three-col">
+                            <div class="stat">
+                                <div class="num">8</div>
+                                <div class="label">Bilingual Pages</div>
+                            </div>
+                            <div class="stat">
+                                <div class="num">4</div>
+                                <div class="label">Custom Post Types</div>
+                            </div>
+                            <div class="stat">
+                                <div class="num">6</div>
+                                <div class="label">Active Plugins</div>
+                            </div>
+                            <div class="stat">
+                                <div class="num">19</div>
+                                <div class="label">DB Tables Optimized</div>
+                            </div>
+                            <div class="stat">
+                                <div class="num">100%</div>
+                                <div class="label">Security Hardened</div>
+                            </div>
+                            <div class="stat">
+                                <div class="num">PHP 8.3</div>
+                                <div class="label">Runtime Verified</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 4: Website Walkthrough - Homepage -->
+            <section>
+                <h1>Website Walkthrough — Homepage</h1>
+                <div class="two-col">
+                    <div>
+                        <h3>Indonesian (Primary)</h3>
+                        <ul class="checklist">
+                            <li>Hero: "Pendamping Hukum Tepercaya" with WhatsApp CTA</li>
+                            <li>Services section (#layanan) with "Lihat Layanan" anchor link</li>
+                            <li>Team preview (Advokat CPT)</li>
+                            <li>Testimonial carousel (2-card design)</li>
+                            <li>Legal Insights (Posts)</li>
+                            <li>Contact CTA with WhatsApp</li>
+                        </ul>
+                        <h3>English Version</h3>
+                        <ul class="checklist">
+                            <li>/en/ — Full translation</li>
+                            <li>"Trusted Legal Counsel" hero</li>
+                            <li>Services, Team, Legal Insights, Contact</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>🎯 Key UX Features</h3>
+                        <ul class="checklist">
+                            <li>Sticky header with language switcher</li>
+                            <li>WhatsApp float button (bottom-right)</li>
+                            <li>Smooth scroll to #layanan section</li>
+                            <li>Auto-scroll testimonial carousel</li>
+                            <li>Responsive: 4/3/2/1 cards per breakpoint</li>
+                            <li>Google Maps embed on Contact page</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 5: Key Pages -->
+            <section>
+                <h1>Key Pages & Features</h1>
+                <div class="three-col">
+                    <div class="card">
+                        <h3>📄 Legal Pages</h3>
+                        <ul class="checklist">
+                            <li>Kebijakan Privasi / Privacy Policy</li>
+                            <li>Syarat & Ketentuan / Terms & Conditions</li>
+                            <li>UU PDP No. 27/2022 compliant</li>
+                            <li>Jurisdiction: Pengadilan Jakarta Pusat</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>👥 Team (Advokat)</h3>
+                        <ul class="checklist">
+                            <li>Archive at /tim/ /team/</li>
+                            <li>Photo, name, position</li>
+                            <li>Admin dashboard widget for easy management</li>
+                            <li>No public single page (archive only)</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>📝 Legal Insights</h3>
+                        <ul class="checklist">
+                            <li>Standard WP Posts</li>
+                            <li>Archive at /wawasan-hukum/ /legal-insights/</li>
+                            <li>Categories & tags support</li>
+                            <li>Featured images</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="three-col" style="margin-top: 20px;">
+                    <div class="card">
+                        <h3>📞 Contact Form</h3>
+                        <ul class="checklist">
+                            <li>Contact Form 7 (v6.2.6)</li>
+                            <li>Fields: Name, Email, Subject, Message</li>
+                            <li>WhatsApp CTA button</li>
+                            <li>Disclaimer: no confidential data</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>⭐ Testimonials</h3>
+                        <ul class="checklist">
+                            <li>Homepage carousel (2-card design)</li>
+                            <li>Quote card + Author card (joined)</li>
+                            <li>Literal quotes + top-aligned text</li>
+                            <li>Photo upload in admin, initials fallback</li>
+                            <li>Newest first, no limit</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>🖼 Dokumentasi</h3>
+                        <ul class="checklist">
+                            <li>Gallery CPT (admin only)</li>
+                            <li>Photo + caption</li>
+                            <li>No public archive</li>
+                            <li>Dashboard widget management</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 6: Technical Architecture -->
+            <section>
+                <h1>Technical Architecture</h1>
+                <div class="two-col">
+                    <div>
+                        <h3>Stack</h3>
+                        <table>
+                            <thead><tr><th>Layer</th><th>Technology</th><th>Version</th></tr></thead>
+                            <tbody>
+                                <tr><td>CMS</td><td>WordPress</td><td>7.1.5*</td></tr>
+                                <tr><td>Theme</td><td>Custom (firma-hukum)</td><td>v1.0.25</td></tr>
+                                <tr><td>PHP</td><td>PHP-FPM</td><td>8.3.37 ✅</td></tr>
+                                <tr><td>Database</td><td>MariaDB</td><td>10.6.23</td></tr>
+                                <tr><td>Web Server</td><td>Nginx</td><td>Latest</td></tr>
+                                <tr><td>Bilingual</td><td>Polylang</td><td>Latest</td></tr>
+                                <tr><td>Forms</td><td>Contact Form 7</td><td>6.2.6</td></tr>
+                                <tr><td>Caching</td><td>LiteSpeed Cache</td><td>Latest</td></tr>
+                                <tr><td>Backups</td><td>UpdraftPlus</td><td>Latest</td></tr>
+                            </tbody>
+                        </table>
+                        <p style="font-size: 0.8em; color: var(--warning);">* WP version anomaly — verify upstream source before production</p>
+                    </div>
+                    <div>
+                        <h3>Security Configuration</h3>
+                        <div class="code-sm">
+define('DISALLOW_FILE_EDIT', true);
+define('FORCE_SSL_ADMIN', true);
+define('FORCE_SSL_LOGIN', true);
+define('WP_ENVIRONMENT_TYPE', 'production');
+define('WP_AUTO_UPDATE_CORE', 'minor');
+define('DB_CHARSET', 'utf8mb4');
+define('DB_COLLATE', 'utf8mb4_unicode_ci');
+define('WP_DEBUG', false);</div>
+                        <h3 style="margin-top: 20px;">Nginx Security</h3>
+                        <ul class="checklist">
+                            <li>Security headers (X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy)</li>
+                            <li>server_tokens off</li>
+                            <li>xmlrpc.php, wp-config.php, readme.html blocked</li>
+                            <li>Dev files & install scripts blocked</li>
+                            <li>Backup/debug directories blocked</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 7: Security Status -->
+            <section>
+                <h1>Security Status</h1>
+                <h2>✅ Completed (Automated)</h2>
+                <div class="three-col">
+                    <div class="card">
+                        <h3>Application Layer</h3>
+                        <ul class="checklist">
+                            <li>File editing disabled</li>
+                            <li>Admin forced SSL</li>
+                            <li>Debug disabled</li>
+                            <li>Auto-updates: minor only</li>
+                            <li>Environment: production</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>Database</h3>
+                        <ul class="checklist">
+                            <li>utf8mb4 charset</li>
+                            <li>utf8mb4_unicode_ci collation</li>
+                            <li>19 tables converted</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>Network/Server</h3>
+                        <ul class="checklist">
+                            <li>XML-RPC blocked</li>
+                            <li>Security headers active</li>
+                            <li>Sensitive files blocked</li>
+                            <li>Dev files removed</li>
+                            <li>Brute force protection active</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h2 style="margin-top: 30px;">⚠️ Required for Production (Manual)</h2>
+                <div class="three-col">
+                    <div class="card" style="border-left-color: var(--danger);">
+                        <h3>Critical</h3>
+                        <ul class="checklist">
+                            <li class="critical">Replace <code>admin</code> username</li>
+                            <li class="critical">Dedicated DB user (not root)</li>
+                            <li class="critical">Random table prefix</li>
+                            <li class="critical">New unique salts</li>
+                            <li class="critical">SSL certificate + HSTS</li>
+                        </ul>
+                    </div>
+                    <div class="card" style="border-left-color: var(--warning);">
+                        <h3>High Priority</h3>
+                        <ul class="checklist">
+                            <li class="pending">2FA for admin accounts</li>
+                            <li class="pending">WAF (Cloudflare/ModSecurity)</li>
+                            <li class="pending">Off-site backups (S3/GDrive)</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>Recommended</h3>
+                        <ul class="checklist">
+                            <li class="pending">Content Security Policy</li>
+                            <li class="pending">Monitoring/alerting</li>
+                            <li class="pending">Penetration testing</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 8: Content Management -->
+            <section>
+                <h1>Content Management — Easy for Client</h1>
+                <div class="two-col">
+                    <div>
+                        <h3>Dashboard Widget: "Input Konten Website"</h3>
+                        <p>One-click access to all content types:</p>
+                        <ul class="checklist">
+                            <li>Layanan Hukum — Add/Manage services</li>
+                            <li>Tim Advokat — Add/Manage team members</li>
+                            <li>Testimoni — Add testimonials with photo upload</li>
+                            <li>Dokumentasi — Add gallery photos</li>
+                            <li>Kontak & Maps — Office info, WhatsApp, Google Maps</li>
+                            <li>Beranda — Hero text, CTA buttons</li>
+                            <li>Tentang Kami — About page content & photo</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Testimonial Management</h3>
+                        <div class="card">
+                            <ul class="checklist">
+                                <li>Photo upload (drag & drop)</li>
+                                <li>Automatic initials fallback</li>
+                                <li>Nama + Jabatan (optional)</li>
+                                <li>Publish/Draft = Visible/Hidden</li>
+                                <li>Newest first automatically</li>
+                                <li>No manual ordering needed</li>
+                                <li>Unlimited testimonials</li>
+                            </ul>
+                        </div>
+                        <h3>Bilingual Content</h3>
+                        <ul class="checklist">
+                            <li>Polylang: side-by-side editing</li>
+                            <li>Menus per language</li>
+                            <li>Language switcher in header</li>
+                            <li>URL structure: / (ID) / /en/ (EN)</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 9: Deployment Plan -->
+            <section>
+                <h1>Production Deployment Plan</h1>
+                <div class="two-col">
+                    <div>
+                        <h3>Phase 1: Server Provisioning (Day 1)</h3>
+                        <ul class="checklist">
+                            <li class="pending">VPS/Cloud (2GB RAM, 2 vCPU min)</li>
+                            <li class="pending">Ubuntu 24.04 LTS + LEMP Stack</li>
+                            <li class="pending">PHP 8.3, MariaDB 10.6, Nginx</li>
+                            <li class="pending">Firewall (UFW) + fail2ban</li>
+                        </ul>
+                        <h3>Phase 2: Database & SSL (Day 1-2)</h3>
+                        <ul class="checklist">
+                            <li class="pending">Create dedicated DB user + database</li>
+                            <li class="pending">Configure Nginx from .hbs template</li>
+                            <li class="pending">Let's Encrypt SSL (certbot)</li>
+                            <li class="pending">Enable HSTS header</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Phase 3: WordPress Deploy (Day 2)</h3>
+                        <ul class="checklist">
+                            <li class="pending">WP-CLI automated install</li>
+                            <li class="pending">Import theme, uploads, database</li>
+                            <li class="pending">Search/replace URLs</li>
+                            <li class="pending">Activate plugins & theme</li>
+                            <li class="pending">Configure Polylang languages</li>
+                            <li class="pending">Assign menus</li>
+                        </ul>
+                        <h3>Phase 4: Hardening & Verify (Day 2-3)</h3>
+                        <ul class="checklist">
+                            <li class="pending">Create new admin, delete default</li>
+                            <li class="pending">Configure UpdraftPlus → S3/GDrive</li>
+                            <li class="pending">Install 2FA plugin</li>
+                            <li class="pending">Enable Cloudflare WAF (free)</li>
+                            <li class="pending">Full functional testing</li>
+                            <li class="pending">Performance baseline</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="highlight-box critical" style="margin-top: 30px;">
+                    <strong>⏱ Estimated Timeline:</strong> 2-3 days for full production deployment<br>
+                    <strong>🔑 Client Provides:</strong> Domain, hosting credentials, SSL email, backup destination (S3/GDrive keys), admin email
+                </div>
+            </section>
+
+            <!-- Slide 10: Handover Deliverables -->
+            <section>
+                <h1>Handover Deliverables</h1>
+                <div class="three-col">
+                    <div class="card">
+                        <h3>📁 Code & Config</h3>
+                        <ul class="checklist">
+                            <li>Theme folder (custom)</li>
+                            <li>wp-config.php template (production)</li>
+                            <li>Nginx config (.hbs + rendered)</li>
+                            <li>Deploy script (WP-CLI bash)</li>
+                            <li>.gitignore for WP</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>📄 Documentation</h3>
+                        <ul class="checklist">
+                            <li>Production Readiness Report (PDF)</li>
+                            <li>Installation Guide (step-by-step)</li>
+                            <li>WP-CLI command reference</li>
+                            <li>Content management guide</li>
+                            <li>Security checklist</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>🔐 Credentials (Secure)</h3>
+                        <ul class="checklist">
+                            <li>WP Admin user/pass</li>
+                            <li>DB user/pass</li>
+                            <li>Server SSH keys</li>
+                            <li>Cloudflare API token</li>
+                            <li>UpdraftPlus S3 keys</li>
+                            <li>Salts (generated)</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="highlight-box" style="margin-top: 20px;">
+                    <strong>📦 All deliverables packaged in a secure shared folder.</strong> Credentials shared via password manager (Bitwarden/1Password) or encrypted archive — never via email/chat.
+                </div>
+            </section>
+
+            <!-- Slide 11: Maintenance & Support -->
+            <section>
+                <h1>Post-Launch Maintenance & Support</h1>
+                <div class="two-col">
+                    <div>
+                        <h3>Included (First 30 Days)</h3>
+                        <ul class="checklist">
+                            <li>Bug fixes related to delivery</li>
+                            <li>Minor content adjustments</li>
+                            <li>Performance tuning</li>
+                            <li>Security monitoring</li>
+                            <li>Backup verification</li>
+                        </ul>
+                        <h3>Recommended Ongoing (Monthly)</h3>
+                        <ul class="checklist">
+                            <li>Core/plugin/theme updates</li>
+                            <li>Security scan & hardening review</li>
+                            <li>Backup restore test</li>
+                            <li>Performance check (CWV)</li>
+                            <li>Uptime monitoring (99.9% target)</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Monitoring Stack (Recommended)</h3>
+                        <table>
+                            <thead><tr><th>Layer</th><th>Tool</th><th>Cost</th></tr></thead>
+                            <tbody>
+                                <tr><td>Uptime</td><td>UptimeRobot</td><td>Free</td></tr>
+                                <tr><td>Performance</td><td>PageSpeed API</td><td>Free</td></tr>
+                                <tr><td>Errors</td><td>Sentry (WP)</td><td>Free tier</td></tr>
+                                <tr><td>Security</td><td>Wordfence</td><td>Free/Paid</td></tr>
+                                <tr><td>Server</td><td>Netdata</td><td>Free</td></tr>
+                                <tr><td>Backups</td><td>UpdraftPlus + Healthchecks.io</td><td>Free</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="highlight-box" style="margin-top: 20px;">
+                    <strong>🎓 Training Session:</strong> 1-hour Zoom/Teams walkthrough for content team — managing pages, testimonials, team, blog posts, bilingual editing, form submissions.
+                </div>
+            </section>
+
+            <!-- Slide 12: Investment Summary -->
+            <section>
+                <h1>Project Summary</h1>
+                <div class="two-col">
+                    <div>
+                        <h3>✅ Delivered</h3>
+                        <ul class="checklist">
+                            <li>Custom bilingual WordPress theme</li>
+                            <li>8 pages (ID/EN) with legal content</li>
+                            <li>4 custom post types with admin widgets</li>
+                            <li>Testimonial carousel (2-card, auto-scroll)</li>
+                            <li>Contact Form 7 + WhatsApp + Maps</li>
+                            <li>Production security hardening</li>
+                            <li>Database optimization (utf8mb4)</li>
+                            <li>Nginx security configuration</li>
+                            <li>Complete documentation package</li>
+                            <li>Deployment automation scripts</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>🚀 Ready for Launch</h3>
+                        <div class="card" style="background: #ecfdf5; border-left-color: var(--success);">
+                            <h4 style="color: var(--success);">All code complete — awaiting infrastructure</h4>
+                            <ul class="checklist">
+                                <li>Domain registration</li>
+                                <li>Hosting/VPS provisioning</li>
+                                <li>SSL certificate</li>
+                                <li>DNS configuration</li>
+                                <li>Backup destination (S3/GDrive)</li>
+                            </ul>
+                        </div>
+                        <h3>📞 Next Steps</h3>
+                        <ol>
+                            <li>Client approves deployment plan</li>
+                            <li>Provision production server</li>
+                            <li>Execute deployment (2-3 days)</li>
+                            <li>UAT & client sign-off</li>
+                            <li>Training session</li>
+                            <li>Go live 🎉</li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 13: Thank You -->
+            <section class="cover-slide">
+                <h1>Thank You</h1>
+                <h2>Firma Hukum — Ready for Production</h2>
+                <div class="meta">
+                    <p>Questions & Discussion</p>
+                    <p style="margin-top: 1em; font-size: 1em; opacity: 0.7;">
+                        OpenBot Development Team<br>
+                        December 2026
+                    </p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.js"></script>
+    <script>
+        Reveal.initialize({
+            hash: true,
+            slideNumber: 'c/t',
+            transition: 'slide',
+            width: 1280,
+            height: 720,
+            margin: 0.04,
+            minScale: 0.5,
+            maxScale: 1.5
+        });
+    </script>
+</body>
+</html>

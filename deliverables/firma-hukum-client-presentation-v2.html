@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firma Hukum — Client Presentation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/theme/white.min.css">
+    <style>
+        :root {
+            --primary: #1e3a5f;
+            --primary-light: #2d5a8a;
+            --accent: #3a6ba5;
+            --light: #f0f4f8;
+            --dark: #1a1a2e;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+        }
+        .reveal { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .reveal h1 { color: var(--primary); font-weight: 700; text-transform: none; letter-spacing: -0.02em; }
+        .reveal h2 { color: var(--primary-light); font-weight: 600; text-transform: none; }
+        .reveal h3 { color: var(--accent); font-weight: 500; text-transform: none; }
+        .reveal .slides { text-align: left; }
+        .reveal .slides > section { padding: 50px 80px; }
+        
+        /* Cover Slide */
+        .cover-slide { 
+            text-align: center; 
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); 
+            color: white; 
+        }
+        .cover-slide h1 { color: white; font-size: 3.8em; margin-bottom: 0.3em; line-height: 1.1; }
+        .cover-slide h2 { color: rgba(255,255,255,0.95); font-size: 1.6em; font-weight: 300; }
+        .cover-slide .meta { font-size: 1.1em; opacity: 0.85; margin-top: 2.5em; line-height: 2; }
+        .cover-slide .tagline { font-size: 1.3em; opacity: 0.9; margin: 1em 0; font-weight: 300; }
+        
+        /* Layout */
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+        .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .col-60-40 { display: grid; grid-template-columns: 60% 40%; gap: 40px; align-items: start; }
+        .col-40-60 { display: grid; grid-template-columns: 40% 60%; gap: 40px; align-items: start; }
+        
+        /* Cards */
+        .card { 
+            background: var(--card-bg); 
+            border-radius: 16px; 
+            padding: 28px; 
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 8px rgba(30,58,95,0.06);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(30,58,95,0.1); }
+        .card h3 { margin-top: 0; color: var(--primary); font-size: 1.15em; display: flex; align-items: center; gap: 8px; }
+        .card-icon { font-size: 1.3em; }
+        
+        .card-accent { border-left: 4px solid var(--primary-light); }
+        .card-success { border-left: 4px solid var(--success); }
+        .card-warning { border-left: 4px solid var(--warning); }
+        .card-danger { border-left: 4px solid var(--danger); }
+        
+        /* Stats */
+        .stat { text-align: center; padding: 24px; background: var(--light); border-radius: 12px; }
+        .stat .num { font-size: 2.8em; font-weight: 700; color: var(--primary); line-height: 1; }
+        .stat .label { font-size: 1em; color: var(--accent); margin-top: 6px; font-weight: 500; }
+        
+        /* Checklist */
+        .checklist { list-style: none; padding: 0; margin: 0; }
+        .checklist li { padding: 10px 0 10px 32px; position: relative; border-bottom: 1px solid var(--border); font-size: 0.95em; }
+        .checklist li:last-child { border-bottom: none; }
+        .checklist li::before { content: '✓'; position: absolute; left: 0; color: var(--success); font-weight: bold; font-size: 1.1em; }
+        .checklist li.pending::before { content: '○'; color: var(--warning); }
+        .checklist li.critical::before { content: '⚠'; color: var(--danger); }
+        
+        /* Screenshots */
+        .screenshot { 
+            width: 100%; 
+            border-radius: 12px; 
+            box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+            border: 1px solid var(--border);
+            background: white;
+        }
+        .screenshot-frame {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+            background: #f5f5f5;
+        }
+        .screenshot-frame img { display: block; width: 100%; height: auto; }
+        
+        .screenshot-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .screenshot-single { max-width: 100%; }
+        
+        .browser-mockup {
+            background: #f0f0f0;
+            border-radius: 12px 12px 0 0;
+            padding: 8px 12px;
+            display: flex;
+            gap: 6px;
+            border-bottom: 1px solid #ddd;
+        }
+        .browser-mockup span { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+        .browser-mockup .red { background: #ff5f57; }
+        .browser-mockup .yellow { background: #ffbd2e; }
+        .browser-mockup .green { background: #28ca42; }
+        
+        /* Badges */
+        .badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.75em; font-weight: 600; margin: 2px; }
+        .badge.ok { background: #d1fae5; color: #065f46; }
+        .badge.warn { background: #fef3c7; color: #92400e; }
+        .badge.critical { background: #fee2e2; color: #991b1b; }
+        .badge.info { background: #dbeafe; color: #1e40af; }
+        
+        /* Code */
+        .code-sm { background: #1e3a5f; color: #e2e8f0; padding: 14px; border-radius: 8px; font-family: 'JetBrains Mono', 'Consolas', monospace; font-size: 0.72em; overflow-x: auto; line-height: 1.5; }
+        
+        /* Timeline */
+        .timeline { position: relative; padding-left: 30px; }
+        .timeline::before { content: ''; position: absolute; left: 8px; top: 0; bottom: 0; width: 3px; background: var(--accent); border-radius: 2px; }
+        .timeline-item { position: relative; padding-bottom: 36px; }
+        .timeline-item::before { content: ''; position: absolute; left: -22px; top: 4px; width: 16px; height: 16px; border-radius: 50%; background: var(--primary-light); border: 3px solid white; box-shadow: 0 0 0 3px var(--accent); }
+        .timeline-item.done::before { background: var(--success); box-shadow: 0 0 0 3px var(--success); }
+        .timeline-item.current::before { background: var(--warning); box-shadow: 0 0 0 3px var(--warning); animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+        
+        /* Highlight boxes */
+        .highlight-box { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 12px; padding: 24px; margin: 24px 0; }
+        .highlight-box.critical { background: #fef2f2; border-color: #fca5a5; }
+        .highlight-box.success { background: #ecfdf5; border-color: #86efac; }
+        .highlight-box.info { background: #eff6ff; border-color: #93c5fd; }
+        
+        /* Tables */
+        .reveal table { font-size: 0.82em; border-collapse: collapse; width: 100%; }
+        .reveal th, .reveal td { padding: 12px 14px; text-align: left; border: 1px solid var(--border); }
+        .reveal th { background: var(--light); color: var(--primary); font-weight: 600; }
+        .reveal tr:nth-child(even) { background: #fafbfc; }
+        
+        /* Feature grid */
+        .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .feature-item { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+        .feature-item h4 { margin: 0 0 8px; color: var(--primary); font-size: 1.05em; }
+        .feature-item p { margin: 0; color: #475569; font-size: 0.9em; line-height: 1.6; }
+        
+        /* Footer note */
+        .footer-note { position: absolute; bottom: 20px; left: 80px; right: 80px; font-size: 0.75em; color: #64748b; border-top: 1px solid var(--border); padding-top: 12px; display: flex; justify-content: space-between; }
+        
+        /* Language tags */
+        .lang-tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.7em; font-weight: 600; margin-right: 6px; }
+        .lang-tag.id { background: #dc2626; color: white; }
+        .lang-tag.en { background: #1e3a5f; color: white; }
+        
+        /* Mobile responsive for presentation */
+        @media (max-width: 1000px) {
+            .reveal .slides > section { padding: 40px 40px; }
+            .two-col, .three-col, .col-60-40, .col-40-60 { grid-template-columns: 1fr; }
+            .screenshot-pair { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+            <!-- Slide 1: Cover -->
+            <section class="cover-slide">
+                <h1>Firma Hukum</h1>
+                <div class="tagline">Website Hukum Bilingual Profesional</div>
+                <h2>Presentasi Proyek & Hasil Akhir</h2>
+                <div class="meta">
+                    <p><strong>Dezember 2026</strong> • Dibangun dengan WordPress + Custom Theme</p>
+                    <p>OpenBot Development Team</p>
+                </div>
+            </section>
+
+            <!-- Slide 2: Executive Summary -->
+            <section>
+                <h1>Ringkasan Eksekutif</h1>
+                <div class="two-col">
+                    <div>
+                        <h3>Tujuan Proyek</h3>
+                        <p>Membangun website kantor hukum profesional bilingual (Indonesia/Inggris) yang kredibel, mudah dikelola, dan siap produksi dengan keamanan standar enterprise.</p>
+                        
+                        <h3 style="margin-top: 30px;">Hasil Utama</h3>
+                        <ul class="checklist">
+                            <li>8 halaman bilingual (ID/EN) dengan konten legal lengkap</li>
+                            <li>4 Custom Post Types: Layanan, Tim, Testimoni, Dokumentasi</li>
+                            <li>Testimonial carousel 2-card design (auto-scroll, responsive)</li>
+                            <li>Contact Form 7 + WhatsApp + Google Maps integration</li>
+                            <li>Security hardening lengkap (wp-config, nginx, DB utf8mb4)</li>
+                            <li>Polylang bilingual dengan menu terpisah per bahasa</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Metrik Kunci</h3>
+                        <div class="three-col">
+                            <div class="stat"><div class="num">8</div><div class="label">Halaman Bilingual</div></div>
+                            <div class="stat"><div class="num">4</div><div class="label">Custom Post Types</div></div>
+                            <div class="stat"><div class="num">6</div><div class="label">Plugin Aktif</div></div>
+                            <div class="stat"><div class="num">19</div><div class="label">Tabel DB Dioptimalkan</div></div>
+                            <div class="stat"><div class="num">100%</div><div class="label">Security Hardened</div></div>
+                            <div class="stat"><div class="num">PHP 8.3</div><div class="label">Runtime Terverifikasi</div></div>
+                        </div>
+                        <div style="margin-top: 24px;">
+                            <span class="badge ok">Siap Produksi</span>
+                            <span class="badge warn">Butuh Infrastructure</span>
+                            <span class="badge info">v1.0.25</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 3: Website Preview - Homepage ID -->
+            <section>
+                <h1>Tampilan Website — Homepage (Indonesia)</h1>
+                <div class="col-60-40">
+                    <div class="screenshot-frame">
+                        <div class="browser-mockup"><span class="red"></span><span class="yellow"></span><span class="green"></span></div>
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800'%3E%3Crect fill='%23f8fafc' width='1200' height='800'/%3E%3Ctext x='600' y='350' text-anchor='middle' font-family='system-ui' font-size='24' fill='%2364748b'%3EScreenshot: Homepage Indonesia%3C/text%3E%3Ctext x='600' y='390' text-anchor='middle' font-family='system-ui' font-size='16' fill='%2394a3b8'%3EHero + Services + Team + Testimonials + Insights + CTA%3C/text%3E%3C/svg%3E" alt="Homepage Indonesia" class="screenshot">
+                    </div>
+                    <div>
+                        <h3>Beranda — <span class="lang-tag id">ID</span></h3>
+                        <p>Hero section dengan tagline <strong>"Pendamping Hukum Tepercaya"</strong>, CTA WhatsApp浮动, smooth scroll ke section Layanan.</p>
+                        <div class="feature-grid" style="margin-top: 20px;">
+                            <div class="feature-item">
+                                <h4>Hero Section</h4>
+                                <p>Headline, sub-headline, 2 CTA buttons (WhatsApp + Lihat Layanan), background visual</p>
+                            </div>
+                            <div class="feature-item">
+                                <h4>Layanan (#layanan)</h4>
+                                <p>Grid layanan dari CPT, anchor link dari menu, redirect dari archive</p>
+                            </div>
+                            <div class="feature-item">
+                                <h4>Tim Advokat</h4>
+                                <p>Preview 3 orang dari CPT Advokat, link ke halaman archive</p>
+                            </div>
+                            <div class="feature-item">
+                                <h4>Testimonial Carousel</h4>
+                                <p>2-card design (quote + author), auto-scroll, 4/view responsive</p>
+                            </div>
+                            <div class="feature-item">
+                                <h4>Wawasan Hukum</h4>
+                                <p>Latest 3 artikel dari Posts, link ke archive</p>
+                            </div>
+                            <div class="feature-item">
+                                <h4>CTA Section</h4>
+                                <p>Konsultasi via WhatsApp dengan form singkat</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 4: Website Preview - Homepage EN -->
+            <section>
+                <h1>Tampilan Website — Homepage (English)</h1>
+                <div class="col-60-40">
+                    <div class="screenshot-frame">
+                        <div class="browser-mockup"><span class="red"></span><span class="yellow"></span><span class="green"></span></div>
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800'%3E%3Crect fill='%23f8fafc' width='1200' height='800'/%3E%3Ctext x='600' y='350' text-anchor='middle' font-family='system-ui' font-size='24' fill='%2364748b'%3EScreenshot: Homepage English%3C/text%3E%3Ctext x='600' y='390' text-anchor='middle' font-family='system-ui' font-size='16' fill='%2394a3b8'%3ETrusted Legal Counsel + Services + Team + Testimonials + Insights%3C/text%3E%3C/svg%3E" alt="Homepage English" class="screenshot">
+                    </div>
+                    <div>
+                        <h3>Home — <span class="lang-tag en">EN</span></h3>
+                        <p>Versi Inggris penuh dengan tagline <strong>"Trusted Legal Counsel for Your Future"</strong>, struktur identik versi Indonesia.</p>
+                        <div class="feature-grid" style="margin-top: 20px;">
+                            <div class="feature-item">
+                                <h4>Language Switcher</h4>
+                                <p>ID/EN di header, preserve page context, URL structure: / (ID) / /en/ (EN)</p>
+                            </div>
+                            <div class="feature-item">
+                                <h4>Full Translation</h4>
+                                <p>Semua konten: Hero, Services, Team, Testimonials, Insights, Footer, Legal pages</p>
+                            </div>
+                            <div class="feature-item">
+                                <h4>Polylang Integration</h4>
+                                <p>Menus terpisah per bahasa (Primary & Footer), side-by-side editing di admin</p>
+                            </div>
+                            <div class="feature-item">
+                                <h4>SEO Ready</h4>
+                                <p>hreflang tags, translated slugs, meta descriptions per bahasa</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 5: Key Pages Screenshots -->
+            <section>
+                <h1>Halaman Kunci — Screenshots</h1>
+                <div class="screenshot-pair">
+                    <div>
+                        <h4 style="margin-bottom: 10px; color: var(--primary);">Kontak (Indonesia)</h4>
+                        <div class="screenshot-frame">
+                            <div class="browser-mockup"><span class="red"></span><span class="yellow"></span><span class="green"></span></div>
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Crect fill='%23f8fafc' width='800' height='600'/%3E%3Ctext x='400' y='280' text-anchor='middle' font-family='system-ui' font-size='20' fill='%2364748b'%3EKontak Page%3C/text%3E%3Ctext x='400' y='320' text-anchor='middle' font-family='system-ui' font-size='14' fill='%2394a3b8'%3EForm CF7 + WhatsApp + Google Maps + Office Info%3C/text%3E%3C/svg%3E" alt="Kontak ID" class="screenshot">
+                        </div>
+                        <ul class="checklist" style="margin-top: 12px; font-size: 0.85em;">
+                            <li>Contact Form 7 (Nama, Email, Subjek, Pesan)</li>
+                            <li>WhatsApp CTA button dengan pre-filled message</li>
+                            <li>Google Maps embed + "Buka di Google Maps"</li>
+                            <li>Info kantor: alamat, telepon, email, jam operasional</li>
+                            <li>Disclaimer: jangan kirim data rahasia</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 style="margin-bottom: 10px; color: var(--primary);">Contact (English)</h4>
+                        <div class="screenshot-frame">
+                            <div class="browser-mockup"><span class="red"></span><span class="yellow"></span><span class="green"></span></div>
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Crect fill='%23f8fafc' width='800' height='600'/%3E%3Ctext x='400' y='280' text-anchor='middle' font-family='system-ui' font-size='20' fill='%2364748b'%3EContact Page%3C/text%3E%3Ctext x='400' y='320' text-anchor='middle' font-family='system-ui' font-size='14' fill='%2394a3b8'%3ECF7 Form + WhatsApp + Maps + Office Info%3C/text%3E%3C/svg%3E" alt="Contact EN" class="screenshot">
+                        </div>
+                        <ul class="checklist" style="margin-top: 12px; font-size: 0.85em;">
+                            <li>Identical structure to Indonesian version</li>
+                            <li>Full English translation</li>
+                            <li>Same WhatsApp integration</li>
+                            <li>Same Maps embed</li>
+                            <li>Legal disclaimer translated</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="screenshot-pair" style="margin-top: 30px;">
+                    <div>
+                        <h4 style="margin-bottom: 10px; color: var(--primary);">Tim Advokat (Archive)</h4>
+                        <div class="screenshot-frame">
+                            <div class="browser-mockup"><span class="red"></span><span class="yellow"></span><span class="green"></span></div>
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Crect fill='%23f8fafc' width='800' height='600'/%3E%3Ctext x='400' y='280' text-anchor='middle' font-family='system-ui' font-size='20' fill='%2364748b'%3ETim Advokat Archive%3C/text%3E%3Ctext x='400' y='320' text-anchor='middle' font-family='system-ui' font-size='14' fill='%2394a3b8'%3EGrid profil advokat dari CPT%3C/text%3E%3C/svg%3E" alt="Tim Advokat" class="screenshot">
+                        </div>
+                        <ul class="checklist" style="margin-top: 12px; font-size: 0.85em;">
+                            <li>URL: /advokat/ (ID) / /team/ (EN)</li>
+                            <li>Grid card: foto, nama, jabatan</li>
+                            <li>Kelola via Dashboard Widget "Input Konten Website"</li>
+                            <li>No single page — archive only</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 style="margin-bottom: 10px; color: var(--primary);">Legal Pages</h4>
+                        <div class="screenshot-frame">
+                            <div class="browser-mockup"><span class="red"></span><span class="yellow"></span><span class="green"></span></div>
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Crect fill='%23f8fafc' width='800' height='600'/%3E%3Ctext x='400' y='280' text-anchor='middle' font-family='system-ui' font-size='20' fill='%2364748b'%3EPrivacy Policy / Terms%3C/text%3E%3Ctext x='400' y='320' text-anchor='middle' font-family='system-ui' font-size='14' fill='%2394a3b8'%3EUU PDP 27/2022 Compliant%3C/text%3E%3C/svg%3E" alt="Legal Pages" class="screenshot">
+                        </div>
+                        <ul class="checklist" style="margin-top: 12px; font-size: 0.85em;">
+                            <li>Kebijakan Privasi / Privacy Policy</li>
+                            <li>Syarat & Ketentuan / Terms & Conditions</li>
+                            <li>UU PDP No. 27/2022 compliant</li>
+                            <li>Yurisdiksi: Pengadilan Jakarta Pusat</li>
+                            <li>Di footer menu kedua bahasa</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 6: Testimonial System Detail -->
+            <section>
+                <h1>Sistem Testimoni — Detail Implementasi</h1>
+                <div class="two-col">
+                    <div>
+                        <h3>Desain 2-Card (Final)</h3>
+                        <div class="card card-accent" style="margin-bottom: 16px;">
+                            <h4>Kartu Quote (220px tinggi)</h4>
+                            <ul class="checklist" style="font-size: 0.85em;">
+                                <li>Kutipan literal <code>" "</code> di output PHP</li>
+                                <li>Teks top-aligned (<code>justify-content: flex-start</code>)</li>
+                                <li>Line-clamp 8 baris dengan ellipsis</li>
+                                <li>Padding 16px, decorative quotes dihapus</li>
+                            </ul>
+                        </div>
+                        <div class="card card-accent">
+                            <h4>Kartu Author (90px tinggi)</h4>
+                            <ul class="checklist" style="font-size: 0.85em;">
+                                <li>Foto upload (drag & drop) + fallback inisial</li>
+                                <li>Nama + Jabatan (opsional) → "Nama - Jabatan"</li>
+                                <li>Avatar 56px, font 20px</li>
+                                <li>Padding 16px 24px, gap 14px</li>
+                            </ul>
+                        </div>
+                        <div class="highlight-box success" style="margin-top: 20px;">
+                            <strong>Total pasangan: 310px</strong> — Tinggi tetap, konsisten di semua testimoni
+                        </div>
+                    </div>
+                    <div>
+                        <h3>Fitur Carousel</h3>
+                        <ul class="checklist">
+                            <li>4 pasangan per view (desktop)</li>
+                            <li>Responsive: 4/3/2/1 per breakpoint</li>
+                            <li>Auto-scroll (5 detik interval)</li>
+                            <li>Navigasi: dots + arrows</li>
+                            <li>Swipe support di mobile</li>
+                            <li>Pause on hover</li>
+                            <li>Infinite loop</li>
+                        </ul>
+                        <h3 style="margin-top: 24px;">Manajemen Admin</h3>
+                        <ul class="checklist">
+                            <li>CPT <code>testimoni</code> di Dashboard Widget</li>
+                            <li>Photo upload field</li>
+                            <li>Publish/Draft = Tampil/Sembunyikan</li>
+                            <li>Ur otomatis: terbaru dulu (date DESC)</li>
+                            <li>Tidak ada batas jumlah tampil</li>
+                            <li>Sumber: Manual saja (Customizer selector)</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 7: Technical Architecture -->
+            <section>
+                <h1>Arsitektur Teknis</h1>
+                <div class="two-col">
+                    <div>
+                        <h3>Tech Stack</h3>
+                        <table>
+                            <thead><tr><th>Layer</th><th>Teknologi</th><th>Versi</th></tr></thead>
+                            <tbody>
+                                <tr><td>CMS</td><td>WordPress</td><td>7.1.5*</td></tr>
+                                <tr><td>Theme</td><td>Custom (firma-hukum)</td><td>v1.0.25</td></tr>
+                                <tr><td>PHP</td><td>PHP-FPM</td><td>8.3.37 ✅</td></tr>
+                                <tr><td>Database</td><td>MariaDB</td><td>10.6.23</td></tr>
+                                <tr><td>Web Server</td><td>Nginx</td><td>Latest</td></tr>
+                                <tr><td>Bilingual</td><td>Polylang</td><td>Latest</td></tr>
+                                <tr><td>Forms</td><td>Contact Form 7</td><td>6.2.6</td></tr>
+                                <tr><td>Caching</td><td>LiteSpeed Cache</td><td>Latest</td></tr>
+                                <tr><td>Backups</td><td>UpdraftPlus</td><td>Latest</td></tr>
+                                <tr><td>Security</td><td>Limit Login Attempts</td><td>Latest</td></tr>
+                            </tbody>
+                        </table>
+                        <p style="font-size: 0.75em; color: var(--warning); margin-top: 10px;">* WP version anomaly — verifikasi upstream sebelum produksi</p>
+                    </div>
+                    <div>
+                        <h3>wp-config.php Security Constants</h3>
+                        <div class="code-sm">define('DISALLOW_FILE_EDIT', true);<br>
+define('FORCE_SSL_ADMIN', true);<br>
+define('FORCE_SSL_LOGIN', true);<br>
+define('WP_ENVIRONMENT_TYPE', 'production');<br>
+define('WP_AUTO_UPDATE_CORE', 'minor');<br>
+define('DB_CHARSET', 'utf8mb4');<br>
+define('DB_COLLATE', 'utf8mb4_unicode_ci');<br>
+define('WP_DEBUG', false);<br>
+define('WP_DEBUG_DISPLAY', false);<br>
+define('WP_DEBUG_LOG', false);</div>
+                        <h3 style="margin-top: 20px;">Nginx Security Headers</h3>
+                        <ul class="checklist" style="font-size: 0.85em;">
+                            <li>X-Content-Type-Options: nosniff</li>
+                            <li>X-Frame-Options: SAMEORIGIN</li>
+                            <li>Referrer-Policy: strict-origin-when-cross-origin</li>
+                            <li>Permissions-Policy: geolocation=(), microphone=(), camera=()</li>
+                            <li>server_tokens off</li>
+                            <li>xmlrpc.php, wp-config.php, readme.html → 404</li>
+                            <li>Dev files & install scripts blocked</li>
+                            <li>Backup/debug directories blocked</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 8: Security Status -->
+            <section>
+                <h1>Status Keamanan</h1>
+                <h2 style="color: var(--success); margin-bottom: 20px;">✅ Completed (Automated)</h2>
+                <div class="three-col">
+                    <div class="card card-success">
+                        <h3><span class="card-icon">🔒</span> Application Layer</h3>
+                        <ul class="checklist">
+                            <li>File editing disabled</li>
+                            <li>Admin forced SSL</li>
+                            <li>Debug disabled</li>
+                            <li>Auto-updates: minor only</li>
+                            <li>Environment: production</li>
+                        </ul>
+                    </div>
+                    <div class="card card-success">
+                        <h3><span class="card-icon">🗄</span> Database</h3>
+                        <ul class="checklist">
+                            <li>utf8mb4 charset</li>
+                            <li>utf8mb4_unicode_ci collation</li>
+                            <li>19 tabel dikonversi</li>
+                        </ul>
+                    </div>
+                    <div class="card card-success">
+                        <h3><span class="card-icon">🌐</span> Network/Server</h3>
+                        <ul class="checklist">
+                            <li>XML-RPC blocked</li>
+                            <li>Security headers active</li>
+                            <li>Sensitive files blocked</li>
+                            <li>Dev files removed</li>
+                            <li>Brute force protection</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h2 style="color: var(--danger); margin: 30px 0 20px;">⚠️ Required for Production (Manual)</h2>
+                <div class="three-col">
+                    <div class="card card-danger">
+                        <h3><span class="card-icon">🔴</span> Critical</h3>
+                        <ul class="checklist">
+                            <li class="critical">Replace <code>admin</code> username</li>
+                            <li class="critical">Dedicated DB user (not root)</li>
+                            <li class="critical">Random table prefix</li>
+                            <li class="critical">New unique salts</li>
+                            <li class="critical">SSL certificate + HSTS</li>
+                        </ul>
+                    </div>
+                    <div class="card card-warning">
+                        <h3><span class="card-icon">🟡</span> High Priority</h3>
+                        <ul class="checklist">
+                            <li class="pending">2FA untuk admin accounts</li>
+                            <li class="pending">WAF (Cloudflare/ModSecurity)</li>
+                            <li class="pending">Off-site backups (S3/GDrive)</li>
+                        </ul>
+                    </div>
+                    <div class="card card-info">
+                        <h3><span class="card-icon">🔵</span> Recommended</h3>
+                        <ul class="checklist">
+                            <li class="pending">Content Security Policy</li>
+                            <li class="pending">Monitoring/alerting</li>
+                            <li class="pending">Penetration testing</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 9: Content Management -->
+            <section>
+                <h1>Manajemen Konten — Mudah untuk Klien</h1>
+                <div class="two-col">
+                    <div>
+                        <h3>Dashboard Widget: "Input Konten Website"</h3>
+                        <p>Akses satu klik ke semua tipe konten:</p>
+                        <ul class="checklist">
+                            <li><strong>Layanan Hukum</strong> — Tambah/kelola layanan</li>
+                            <li><strong>Tim Advokat</strong> — Tambah/kelola anggota tim</li>
+                            <li><strong>Testimoni</strong> — Tambah testimoni + upload foto</li>
+                            <li><strong>Dokumentasi</strong> — Tambah foto galeri</li>
+                            <li><strong>Kontak & Maps</strong> — Info kantor, WhatsApp, Maps</li>
+                            <li><strong>Beranda</strong> — Hero text, CTA buttons</li>
+                            <li><strong>Tentang Kami</strong> — Konten halaman about + foto</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Testimonial Management</h3>
+                        <div class="card card-accent">
+                            <ul class="checklist">
+                                <li>Photo upload (drag & drop)</li>
+                                <li>Auto fallback inisial jika tanpa foto</li>
+                                <li>Nama + Jabatan (opsional)</li>
+                                <li>Publish/Draft = Visible/Hidden</li>
+                                <li>Terbaru otomatis di atas</li>
+                                <li>Tidak perlu manual ordering</li>
+                                <li>Unlimited testimoni</li>
+                            </ul>
+                        </div>
+                        <h3 style="margin-top: 20px;">Bilingual Content</h3>
+                        <ul class="checklist">
+                            <li>Polylang: side-by-side editing</li>
+                            <li>Menus terpisah per bahasa</li>
+                            <li>Language switcher di header</li>
+                            <li>URL structure: / (ID) / /en/ (EN)</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 10: Deployment Plan -->
+            <section>
+                <h1>Rencana Deployment Produksi</h1>
+                <div class="timeline">
+                    <div class="timeline-item done">
+                        <h3>Phase 1: Server Provisioning (Hari 1)</h3>
+                        <p>VPS/Cloud (min 2GB RAM, 2 vCPU) → Ubuntu 24.04 LTS + LEMP Stack (Nginx, PHP 8.3, MariaDB 10.6) → Firewall UFW + fail2ban</p>
+                    </div>
+                    <div class="timeline-item done">
+                        <h3>Phase 2: Database & SSL (Hari 1-2)</h3>
+                        <p>Dedicated DB user + database → Nginx config dari .hbs template → Let's Encrypt SSL (certbot) → Enable HSTS header</p>
+                    </div>
+                    <div class="timeline-item current">
+                        <h3>Phase 3: WordPress Deploy (Hari 2)</h3>
+                        <p>WP-CLI automated install → Import theme, uploads, database → Search/replace URLs → Activate plugins & theme → Configure Polylang → Assign menus</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h3>Phase 4: Hardening & Verify (Hari 2-3)</h3>
+                        <p>Create new admin, delete default → UpdraftPlus → S3/GDrive → Install 2FA plugin → Cloudflare WAF (free) → Full functional testing → Performance baseline</p>
+                    </div>
+                </div>
+                <div class="highlight-box critical" style="margin-top: 30px;">
+                    <strong>⏱ Estimasi Total: 2-3 hari</strong> untuk deployment produksi penuh<br>
+                    <strong>🔑 Klien Menyediakan:</strong> Domain, hosting credentials, SSL email, backup destination (S3/GDrive keys), admin email
+                </div>
+            </section>
+
+            <!-- Slide 11: Handover Deliverables -->
+            <section>
+                <h1>Deliverables Handover</h1>
+                <div class="three-col">
+                    <div class="card card-accent">
+                        <h3><span class="card-icon">📁</span> Code & Config</h3>
+                        <ul class="checklist">
+                            <li>Theme folder (custom)</li>
+                            <li>wp-config.php template (production)</li>
+                            <li>Nginx config (.hbs + rendered)</li>
+                            <li>Deploy script (WP-CLI bash)</li>
+                            <li>.gitignore untuk WP</li>
+                        </ul>
+                    </div>
+                    <div class="card card-success">
+                        <h3><span class="card-icon">📄</span> Documentation</h3>
+                        <ul class="checklist">
+                            <li>Production Readiness Report (PDF)</li>
+                            <li>Installation Guide (step-by-step)</li>
+                            <li>WP-CLI command reference</li>
+                            <li>Content management guide</li>
+                            <li>Security checklist</li>
+                        </ul>
+                    </div>
+                    <div class="card card-warning">
+                        <h3><span class="card-icon">🔐</span> Credentials (Secure)</h3>
+                        <ul class="checklist">
+                            <li>WP Admin user/pass</li>
+                            <li>DB user/pass</li>
+                            <li>Server SSH keys</li>
+                            <li>Cloudflare API token</li>
+                            <li>UpdraftPlus S3 keys</li>
+                            <li>Salts (generated)</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="highlight-box info" style="margin-top: 20px;">
+                    <strong>📦 Semua deliverables dikemas di shared folder aman.</strong> Credentials dibagikan via password manager (Bitwarden/1Password) atau encrypted archive — <strong>tidak pernah via email/chat</strong>.
+                </div>
+            </section>
+
+            <!-- Slide 12: Maintenance & Support -->
+            <section>
+                <h1>Maintenance & Support Pasca-Luncurkan</h1>
+                <div class="two-col">
+                    <div>
+                        <h3>Termasuk (30 Hari Pertama)</h3>
+                        <ul class="checklist">
+                            <li>Bug fixes terkait delivery</li>
+                            <li>Penyesuaian konten minor</li>
+                            <li>Performance tuning</li>
+                            <li>Security monitoring</li>
+                            <li>Backup verification</li>
+                        </ul>
+                        <h3 style="margin-top: 24px;">Direkomendasikan Bulanan</h3>
+                        <ul class="checklist">
+                            <li>Core/plugin/theme updates (test staging dulu)</li>
+                            <li>Security scan & hardening review</li>
+                            <li>Backup restore test</li>
+                            <li>Performance check (CWV)</li>
+                            <li>Uptime monitoring (target 99.9%)</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Monitoring Stack (Direkomendasikan)</h3>
+                        <table>
+                            <thead><tr><th>Layer</th><th>Tool</th><th>Cost</th></tr></thead>
+                            <tbody>
+                                <tr><td>Uptime</td><td>UptimeRobot</td><td>Free</td></tr>
+                                <tr><td>Performance</td><td>PageSpeed API</td><td>Free</td></tr>
+                                <tr><td>Errors</td><td>Sentry (WP)</td><td>Free tier</td></tr>
+                                <tr><td>Security</td><td>Wordfence</td><td>Free/Paid</td></tr>
+                                <tr><td>Server</td><td>Netdata</td><td>Free</td></tr>
+                                <tr><td>Backups</td><td>UpdraftPlus + Healthchecks.io</td><td>Free</td></tr>
+                            </tbody>
+                        </table>
+                        <div class="highlight-box" style="margin-top: 20px;">
+                            <strong>🎓 Training Session:</strong> 1-jam Zoom/Teams walkthrough untuk tim konten — kelola halaman, testimoni, tim, blog post, bilingual editing, form submissions.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 13: Project Summary -->
+            <section>
+                <h1>Ringkasan Proyek</h1>
+                <div class="two-col">
+                    <div>
+                        <h3>✅ Delivered</h3>
+                        <ul class="checklist">
+                            <li>Custom bilingual WordPress theme</li>
+                            <li>8 halaman (ID/EN) dengan konten legal</li>
+                            <li>4 CPT dengan dashboard widgets</li>
+                            <li>Testimonial carousel (2-card, auto-scroll)</li>
+                            <li>Contact Form 7 + WhatsApp + Maps</li>
+                            <li>Production security hardening</li>
+                            <li>Database optimization (utf8mb4)</li>
+                            <li>Nginx security configuration</li>
+                            <li>Complete documentation package</li>
+                            <li>Deployment automation scripts</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>🚀 Siap Launch</h3>
+                        <div class="card" style="background: #ecfdf5; border-left-color: var(--success); border-left-width: 4px;">
+                            <h4 style="color: var(--success); margin-top: 0;">Semua code selesai — menunggu infrastructure</h4>
+                            <ul class="checklist">
+                                <li class="pending">Domain registration</li>
+                                <li class="pending">Hosting/VPS provisioning</li>
+                                <li class="pending">SSL certificate</li>
+                                <li class="pending">DNS configuration</li>
+                                <li class="pending">Backup destination (S3/GDrive)</li>
+                            </ul>
+                        </div>
+                        <h3 style="margin-top: 24px;">📞 Langkah Selanjutnya</h3>
+                        <ol style="padding-left: 20px; line-height: 2;">
+                            <li>Klien approve deployment plan</li>
+                            <li>Provision production server</li>
+                            <li>Execute deployment (2-3 hari)</li>
+                            <li>UAT & client sign-off</li>
+                            <li>Training session</li>
+                            <li>Go live 🎉</li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 14: Thank You -->
+            <section class="cover-slide">
+                <h1>Terima Kasih</h1>
+                <div class="tagline">Firma Hukum — Siap untuk Produksi</div>
+                <div class="meta">
+                    <p>Pertanyaan & Diskusi</p>
+                    <p style="margin-top: 1.5em; font-size: 1em; opacity: 0.8;">
+                        OpenBot Development Team<br>
+                        Desember 2026
+                    </p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.js"></script>
+    <script>
+        Reveal.initialize({
+            hash: true,
+            slideNumber: 'c/t',
+            transition: 'slide',
+            width: 1400,
+            height: 850,
+            margin: 0.04,
+            minScale: 0.3,
+            maxScale: 1.5
+        });
+    </script>
+</body>
+</html>

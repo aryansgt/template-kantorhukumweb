@@ -1,0 +1,116 @@
+# WordPress core
+wp-admin/
+wp-includes/
+wp-*.php
+index.php
+license.txt
+readme.html
+xmlrpc.php
+wp-activate.php
+wp-blog-header.php
+wp-comments-post.php
+wp-config-sample.php
+wp-cron.php
+wp-links-opml.php
+wp-load.php
+wp-login.php
+wp-mail.php
+wp-settings.php
+wp-signup.php
+wp-trackback.php
+
+# WordPress config (keep wp-config.php but ignore local versions)
+wp-config.php.bak
+wp-config.php.bk
+wp-config-local.php
+wp-config-*.php
+
+# WordPress content - ignore uploads and cache
+wp-content/uploads/*
+wp-content/cache/
+wp-content/backup*/
+wp-content/backups/
+wp-content/upgrade/
+wp-content/uploads/backup*/
+
+# WordPress plugins - ignore vendor folders
+wp-content/plugins/*/vendor/
+wp-content/plugins/*/node_modules/
+wp-content/plugins/*/tests/
+
+# WordPress themes - ignore node_modules and build folders
+wp-content/themes/*/node_modules/
+wp-content/themes/*/vendor/
+wp-content/themes/*/dist/
+wp-content/themes/*/build/
+
+# Logs
+logs/
+*.log
+wp-content/debug.log
+error_log
+php_error.log
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# LocalWP / Docker
+docker-compose.yml
+docker-compose.override.yml
+conf/nginx/site.conf
+*.hbs
+
+# Database
+*.sql
+*.sql.gz
+*.mysql
+*.dump
+
+# Backup files
+*.bak
+*.backup
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Composer
+vendor/
+composer.lock
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Testing
+.phpunit.result.cache
+coverage/
+.phpunit.cache/
+
+# Misc
+*.orig
+*.rej
+.sass-cache/
+.stylelintcache/
+.eslintcache/
+
+# Keep these directories but ignore their contents
+!wp-content/uploads/.gitkeep
+!wp-content/themes/firma-hukum/.gitkeep
+!wp-content/plugins/.gitkeep
